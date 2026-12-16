@@ -180,9 +180,7 @@
     d.tf0 = d.proj1 + .35,
     d.tf1 = d.tf0 + 1.1,
     d.end = d.tf1;
-    const Gs = [["Fine brush", .45], ["Medium brush", 1], ["Broad brush", 2.1]]
-      , Ks = [["Red", "#d8322a"], ["Pink", "#f08aa8"], ["Yellow", "#ffbe12"], ["Green", "#3f9a4f"], ["Blue", "#4f86d9"], ["Brown", "#9b6234"]]
-      , Dt = qe("#scene")
+    const Dt = qe("#scene")
       , _s = qe("#track");
     {
         const t = document.createElement("ul")
@@ -251,10 +249,12 @@
       , Ie = null
       , ye = null
       , N = null
-      , X = null
       , Et = null
       , cs = ""
-      , Pn = null
+      , Wp = null
+      , Zp = null
+      , Up = 1
+      , Yp = !1
       , An = null;
     const nn = {}
       , rt = {
@@ -393,10 +393,10 @@
         let a, c;
         if (n) {
             a = p - 24,
-            c = a / .84;
-            const l = u - e - s - 80;
+            c = a / .74;
+            const l = u - e - s - 40;
             c > l && (c = l,
-            a = c * .84)
+            a = c * .74)
         } else
             c = Math.min(u - e - s - 110, 700),
             a = c * 1.45,
@@ -404,7 +404,7 @@
             c = a / 1.45);
         return {
             x: 0,
-            y: t - (e + s) / 2,
+            y: t,
             w: a,
             h: c,
             r: n ? .006 : -.01,
@@ -757,18 +757,22 @@
             }
         }
         const l = `${E}|${Math.round(N.w)}|${Math.round(N.h)}`;
-        if (l !== cs && (cs = l,
-        X = Colour.painter(N.w, N.h, Math.min(2, Math.max(1.25, Ae * 1.1), 2400 / N.w), E, X),
-        Et && t.deleteTexture(Et),
-        Et = P.texture(X.canvas),
-        Is(X.colour, X.eraser)),
-        !Pn) {
-            const i = document.createElement("canvas");
-            i.width = i.height = 4;
-            const m = i.getContext("2d");
-            m.fillStyle = "#fff",
-            m.fillRect(0, 0, 4, 4),
-            Pn = P.texture(i)
+        if (l !== cs) {
+            cs = l,
+            Up = Math.min(2, Math.max(1.25, Ae * 1.1), 2400 / N.w);
+            const page = Print.contactPage({
+                W: N.w,
+                H: N.h,
+                K: Up,
+                portrait: E
+            });
+            Qp = page.hits,
+            Lp = page.stamp,
+            Wp = page.canvas,
+            Zp = null,
+            Yp = !1,
+            Et && t.deleteTexture(Et),
+            Et = P.texture(Wp)
         }
         ft || (ft = Props.create(P, {
             radio: () => {
@@ -1067,10 +1071,10 @@
     let Re = 0
       , Wn = -1
       , Ct = !1
-      , Kt = null
       , rn = 1
-      , Fn = 0
-      , cn = !1
+      , Vp = -1
+      , Qp = null
+      , Lp = null
       , Es = !1;
     const ln = {}
       , Xn = (t, n) => ln[t] || (ln[t] = n);
@@ -1731,8 +1735,7 @@
                 })
             }
         }
-        if (X && Et && X.tick(t) && P.upload(Et, X.canvas),
-        R && N && Et && m) {
+        if (R && N && Et && m) {
             const r = N;
             let h;
             {
@@ -1795,9 +1798,35 @@
                 W.push(jt)
             }
         }
-        Ct = !1;
+        Ct = !1,
+        Vp = -1;
         let Un = !1;
-        if (N && Et && c >= 1 && !m && Math.abs(N.x - K) < p / 2 * D + N.w && Math.abs(N.y - Z) < u / 2 * D + N.h) {
+        if (Yp && (!Re || t - Re >= 1500) && Et && Wp && (P.upload(Et, Wp),
+        Yp = !1),
+        N && Et && c >= 1 && !m && Math.abs(N.x - K) < p / 2 * D + N.w && Math.abs(N.y - Z) < u / 2 * D + N.h) {
+            if (Re && me && Wp && Lp && t - Re < 1500) {
+                Zp || (Zp = document.createElement("canvas"),
+                Zp.width = Wp.width,
+                Zp.height = Wp.height);
+                const r = Zp.getContext("2d")
+                  , h = Math.min(1, (t - Re) / 140)
+                  , k = 1.12 - .12 * h
+                  , o = Math.max(0, 1 - Math.max(0, t - Re - 950) / 550)
+                  , z = Up * (E ? .72 : .92) * me.w
+                  , I = z * me.h / me.w;
+                r.setTransform(1, 0, 0, 1, 0, 0),
+                r.globalAlpha = 1,
+                r.clearRect(0, 0, Zp.width, Zp.height),
+                r.drawImage(Wp, 0, 0),
+                r.save(),
+                r.translate(Lp.x * Up, Lp.y * Up),
+                r.rotate(-.09),
+                r.globalAlpha = h * o,
+                r.drawImage(me.canvas, -z * k / 2, -I * k / 2, z * k, I * k),
+                r.restore(),
+                P.upload(Et, Zp),
+                Yp = !0
+            }
             const r = N
               , h = ie({
                 pos: [r.x, r.y, 0],
@@ -1813,21 +1842,12 @@
                 id: "foot",
                 obj: h,
                 stable: !0
-            });
-            const k = Fn ? 1 - (t - Fn) / 420 : 0;
-            k > 0 && W.push({
-                ...h,
-                pos: [r.x, r.y, rn + .3],
-                texA: Pn,
-                alpha: .75 * k * k,
-                gloss: 0,
-                sheen: 0
             }),
             Ct = !0;
-            const o = Ct && b.x >= 0 && !b.touch ? Gn(b.x, b.y) : null;
-            Un = Kt !== null || !!o && Math.abs(o[0]) <= .5 && Math.abs(o[1]) <= .5
+            const o = b.x >= 0 && !b.touch ? Gn(b.x, b.y) : null;
+            Vp = o && Qp ? paperHit(o[0], o[1]) : -1,
+            Un = Vp >= 0
         }
-        co(K, Z, Un);
         {
             (Nt.lock >= 0 || Ct || B.k >= 0 || J.open || Zt.getAttribute("aria-expanded") === "true" || document.body.classList.contains("case") || Math.abs(e - Pt) > .002) && (an = Math.max(an, t));
             const h = t - Math.max(an, Je + 2800) > 2e3;
@@ -1890,7 +1910,7 @@
             ptr: O >= 1 ? wo : null
         }, W),
         W.sort( (r, h) => r.pos[2] - h.pos[2]),
-        Dt.style.cursor = Un ? "none" : B.k >= 0 || ft.holding() ? "zoom-out" : Wn >= 0 || He.some(r => r.z > 6) || bs.some(r => r.z > 6) || wt.z > 6 && !Te || on ? "pointer" : ""; Xt.length && t - Xt[0].t > 1600; )
+        Dt.style.cursor = B.k >= 0 || ft.holding() ? "zoom-out" : Wn >= 0 || He.some(r => r.z > 6) || bs.some(r => r.z > 6) || wt.z > 6 && !Te || on || Un ? "pointer" : ""; Xt.length && t - Xt[0].t > 1600; )
             Xt.shift();
         Ln.fill(0),
         Hn.fill(1),
@@ -1972,14 +1992,10 @@
     }
     );
     function Ts(t) {
-        if (!ft || t.target === we || t.target instanceof Node && (mt.contains(t.target) || ct.contains(t.target) || re.contains(t.target)) || t.target instanceof Element && t.target.closest("a, button, input, textarea, select, label"))
+        if (!ft || t.target === we || t.target instanceof Node && (mt.contains(t.target) || re.contains(t.target)) || t.target instanceof Element && t.target.closest("a, button, input, textarea, select, label"))
             return;
         if (Zt.getAttribute("aria-expanded") === "true") {
             fn(!1);
-            return
-        }
-        if (cn) {
-            cn = !1;
             return
         }
         if (J.open) {
@@ -1993,6 +2009,19 @@
         if (ft.holding()) {
             ft.release();
             return
+        }
+        if (Ct && N && Qp) {
+            const o = Gn(t.clientX, t.clientY);
+            if (Math.abs(o[0]) <= .5 && Math.abs(o[1]) <= .5) {
+                const z = paperHit(o[0], o[1]);
+                if (z >= 0) {
+                    const I = Bt.findIndex(Y => Y.id === Qp[z].id);
+                    if (I >= 0) {
+                        ao(I);
+                        return
+                    }
+                }
+            }
         }
         const n = Qe
           , e = ss ? 1.3 : 1;
@@ -2087,7 +2116,7 @@
         const n = Bt[t];
         if (n.id === "email")
             n.value && po(n.value).then( () => {
-                Re = Re || performance.now()
+                Re = performance.now()
             }
             ).catch( () => {}
             );
@@ -2154,50 +2183,6 @@
         a.remove()
     }
     );
-    const ct = document.createElement("div");
-    ct.id = "paints",
-    ct.setAttribute("role", "toolbar"),
-    ct.setAttribute("aria-label", "Paints"),
-    ct.inert = !0,
-    ct.innerHTML = '<div class="sw">' + Ks.map( ([t,n]) => `<button type="button" aria-label="${t}" aria-pressed="false" data-c="${n}" style="--c:${n}"></button>`).join("") + '</div><div class="sz">' + Gs.map( ([t,n], e) => `<button type="button" aria-label="${t}" aria-pressed="false" data-s="${n}"><i style="--d:${[6, 12, 20][e]}px"></i></button>`).join("") + '<button type="button" class="tool" data-a="erase" aria-pressed="false">Eraser</button></div><div class="act"><button type="button" class="tool" data-a="clear">Start over</button><button type="button" class="tool save" data-a="save">Save</button></div>',
-    document.body.appendChild(ct);
-    const _t = document.createElement("div");
-    _t.id = "brush",
-    _t.setAttribute("aria-hidden", "true"),
-    document.body.appendChild(_t);
-    function Is(t, n) {
-        ct.querySelectorAll("[data-c]").forEach(e => e.setAttribute("aria-pressed", String(!n && e.dataset.c === t))),
-        ct.querySelectorAll("[data-s]").forEach(e => e.setAttribute("aria-pressed", String(+e.dataset.s === X.brush))),
-        ct.querySelectorAll("[data-s] i").forEach(e => e.style.background = n ? "#fff" : t),
-        ct.querySelector('[data-a="erase"]').setAttribute("aria-pressed", String(n)),
-        _t.style.setProperty("--c", n ? "rgba(255, 255, 255, 0.6)" : t),
-        _t.classList.toggle("erase", n)
-    }
-    ct.addEventListener("click", t => {
-        const n = t.target instanceof Element && t.target.closest("button");
-        !n || !X || (n.dataset.c ? X.set(n.dataset.c) : n.dataset.s ? X.setSize(+n.dataset.s) : n.dataset.a === "erase" ? X.erase(!X.eraser) : n.dataset.a === "clear" ? X.clear(performance.now()) : n.dataset.a === "save" && (X.save("sweety-gupta-portfolio.png"),
-        Fn = performance.now()),
-        Is(X.colour, X.eraser))
-    }
-    );
-    let Ls = !1;
-    function co(t, n, e) {
-        if (Ct !== Ls && (Ls = Ct,
-        ct.classList.toggle("on", Ct),
-        ct.inert = !Ct),
-        Ct) {
-            const s = N
-              , a = s.x - t + p / 2
-              , c = s.y + s.h / 2 - n + u / 2 + s.gap;
-            ct.style.translate = `${Math.round(a - ct.offsetWidth / 2)}px ${Math.round(c)}px`
-        }
-        if (_t.classList.toggle("on", e && !b.touch),
-        e && X) {
-            const s = X.size * (Scene.D / (Scene.D - rn));
-            _t.style.width = _t.style.height = `${s}px`,
-            _t.style.translate = `${b.x - s / 2}px ${b.y - s / 2}px`
-        }
-    }
     function Gn(t, n) {
         const e = N
           , s = Scene.D / (Scene.D - rn)
@@ -2207,63 +2192,14 @@
           , i = Math.sin(-e.r);
         return [(a * l - c * i) / e.w, (a * i + c * l) / e.h]
     }
-    function Hs(t, n) {
-        if (!Ct || !X)
-            return null;
-        const e = Gn(t, n);
-        return Math.abs(e[0]) <= .5 && Math.abs(e[1]) <= .5 ? e : null
+    function paperHit(t, n) {
+        if (!Qp || !N)
+            return -1;
+        const e = t * N.w + N.w / 2
+          , s = n * N.h + N.h / 2;
+        return Qp.findIndex(a => Math.abs(e - a.x) <= a.w / 2 + 4 && Math.abs(s - a.y) <= a.h / 2 + 4)
     }
-    Dt.addEventListener("pointerdown", t => {
-        if (cn = !1,
-        t.button > 0 || Kt !== null)
-            return;
-        const n = Hs(t.clientX, t.clientY);
-        if (n) {
-            Kt = t.pointerId,
-            cn = !0;
-            try {
-                Dt.setPointerCapture(t.pointerId)
-            } catch {}
-            X.down(n[0], n[1])
-        }
-    }
-    ),
-    Dt.addEventListener("pointermove", t => {
-        if (t.pointerId !== Kt)
-            return;
-        const n = t.getCoalescedEvents ? t.getCoalescedEvents() : [];
-        for (const e of n.length ? n : [t]) {
-            const s = Gn(e.clientX, e.clientY);
-            X.move(s[0], s[1])
-        }
-    }
-    );
-    function Cs() {
-        Kt !== null && (Kt = null,
-        X.up())
-    }
-    Dt.addEventListener("pointerup", t => {
-        t.pointerId === Kt && Cs()
-    }
-    ),
-    Dt.addEventListener("pointercancel", t => {
-        t.pointerId === Kt && Cs()
-    }
-    ),
-    Dt.addEventListener("touchstart", t => {
-        const n = t.touches[0];
-        t.touches.length === 1 && Hs(n.clientX, n.clientY) && t.preventDefault()
-    }
-    , {
-        passive: !1
-    }),
-    Dt.addEventListener("touchmove", t => {
-        Kt !== null && t.preventDefault()
-    }
-    , {
-        passive: !1
-    });
-    const Kn = [["hello", "Hello", "#f6c945", "#141210", () => 0], ["work", "Work", "#2442c6", "#fff8e4", () => d.trav1], ["words", "Milestones", "#f08aa8", "#141210", () => d.tf1], ["hi", "Say hi", "#d8322a", "#fff8e4", () => d.down], ["colour", "Colour in", "#3f9a4f", "#fff8e4", () => d.s1]]
+    const Kn = [["hello", "Hello", "#f6c945", "#141210", () => 0], ["work", "Work", "#2442c6", "#fff8e4", () => d.trav1], ["words", "Milestones", "#f08aa8", "#141210", () => d.tf1], ["hi", "Say hi", "#d8322a", "#fff8e4", () => d.down], ["contact", "Contact", "#2442c6", "#fff8e4", () => d.s1]]
       , lo = [-3, 2, -1.5, 3, -2.5]
       , ho = '<svg class="pm" viewBox="0 0 70 40" aria-hidden="true"><g fill="none" stroke="#c2303a" stroke-width="2.2" stroke-linecap="round"><circle cx="17" cy="20" r="13"/><path d="M34 11q4-4 8 0t8 0t8 0t8 0M34 20q4-4 8 0t8 0t8 0t8 0M34 29q4-4 8 0t8 0t8 0t8 0"/></g></svg>'
       , re = document.createElement("nav");
@@ -2408,7 +2344,19 @@
         T: d,
         roll: Nt,
         foot: () => N,
-        painter: () => X,
+        paperHits: () => Qp,
+        paperHover: () => Vp,
+        paperPoint(t) {
+            const n = Qp && Qp.find(e => e.id === t);
+            if (!n || !N)
+                return null;
+            const e = Scene.D / (Scene.D - rn)
+              , s = n.x - N.w / 2
+              , a = n.y - N.h / 2
+              , c = N.x + s * Math.cos(N.r) - a * Math.sin(N.r)
+              , l = N.y + s * Math.sin(N.r) + a * Math.cos(N.r);
+            return [(c - se) * e + p / 2, (l - oe) * e + u / 2]
+        },
         flies: xs,
         drop: () => ys.drop(),
         held: B,

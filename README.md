@@ -19,7 +19,7 @@ Then open the printed URL, e.g. `http://localhost:3000/`.
 
 | Path | What it is |
 | --- | --- |
-| `/` | Main picnic portfolio: hero postcard, Selected work (5 stamps), Milestones (4 cards), sticker/contact sheet, colouring page |
+| `/` | Main picnic portfolio: hero postcard, Selected work (5 stamps), Milestones (4 cards), sticker/contact sheet, closing contact page on the unfolded paper |
 | `/minimal/` | Minimal letter view with light/dark theme toggle; opens case pages in the same theme |
 | `/work/<id>.html` | Case letters for `sentinel`, `leetmetrix`, `solo-leveling`, `nit-patna-club-website`, `nexusforce` |
 | `/resume.pdf` | One-page résumé generated from the verified data |
@@ -34,7 +34,7 @@ Case pages are normally opened inside the main site (`/?embed`/minimal flow). Lo
 - **Milestones** — the four-card testimonial layout is reused as verified milestones (SIH Problem Statement 188 / Sentinel, 320+ LeetCode problems, B.Tech CSE NIT Patna, Web Master & Technical Developer). The corresponding org logos are peeled off the contact sheet and attached to these cards, matching the original design mechanic.
 - **Sticker sheet** — the ten "client" stickers are honest tech/affiliation stickers (NIT Patna, Web & Coding Club, Robotics Club, SIH, LeetCode, Python, React, Next.js, Firebase, GitHub); the blank "YOUR LOGO HERE" sticker opens the email form.
 - **Contact** — Email, LinkedIn, GitHub, LeetCode and Résumé stickers link to Sweety's verified profiles/file. The email form has no backend: a valid submit opens a pre-filled `mailto:` draft and clearly says nothing is sent from the site.
-- **Colouring page** — "Save" downloads `sweety-gupta-portfolio.png`.
+- **Closing contact page** — after the sticker sheet, the crumpled ball of paper opens into a second contact page (same blue-and-yellow theme): a short note ("Let's turn vision into code." / "Available for internships, research collaborations, and ambitious product builds.") beside the same "Say hi to me" Email, LinkedIn, GitHub, LeetCode and Résumé stickers. Email copies the address and stamps COPIED; the others open the verified profiles/file in a new tab.
 
 ## Assets & disclosures
 

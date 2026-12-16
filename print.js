@@ -1391,6 +1391,217 @@ window.Print = ( () => {
         l.fill(),
         n
     }
+    /* the closing paper: the sticker sheet's blue-and-yellow language, with the note on the left
+       and the same "Say hi to me" contact stickers on the right. Returns the hit boxes of those
+       stickers in paper coordinates so the scene can make them clickable. */
+    function contactPage(e) {
+        const {W: s, H: c, K: r, portrait: a} = e
+          , n = P(s * r, c * r)
+          , l = n.getContext("2d");
+        Q(l, s, c, "#fbfaf5", 131, 5),
+        l.scale(r, r),
+        l.globalCompositeOperation = "multiply",
+        l.fillStyle = V.yellow,
+        l.fillRect(0, 0, s, c),
+        l.globalCompositeOperation = "source-over";
+        const q = Math.min(a ? 1.55 : 1, c / (a ? 500 : 700))
+          , t = (a ? 22 : 46) * q
+          , f = (a ? 76 : 112) * q
+          , o = (a ? 10 : 14) * q
+          , aw = s / Math.max(6, Math.round(s / (o * 2.2)));
+        l.beginPath(),
+        l.moveTo(0, 0),
+        l.lineTo(s, 0),
+        l.lineTo(s, f - o);
+        for (let I = Math.max(6, Math.round(s / (o * 2.2))) - 1; I >= 0; I--)
+            l.arc(I * aw + aw / 2, f - o, aw / 2, 0, Math.PI);
+        l.closePath(),
+        l.fillStyle = V.blue,
+        l.fill();
+        const title = "Be the next sticker.";
+        let d = (a ? 31 : 62) * q;
+        l.font = `400 ${d}px 'Yellowtail', cursive`;
+        const h = l.measureText(title).width
+          , m = s - t * 2;
+        h > m && (d *= m / h,
+        l.font = `400 ${d}px 'Yellowtail', cursive`);
+        l.textAlign = "center",
+        l.textBaseline = "alphabetic";
+        const g = (f - o) / 2 + d * .34
+          , b = Math.max(2, d * .045);
+        l.fillStyle = V.blueDeep,
+        l.fillText(title, s / 2 + b, g + b),
+        l.fillStyle = V.cream,
+        l.fillText(title, s / 2, g);
+        const T = (I, Y, H) => {
+            l.beginPath();
+            for (let y = 0; y < 8; y++) {
+                const k = y * Math.PI / 4 - Math.PI / 2
+                  , S = y % 2 ? H * .28 : H;
+                l.lineTo(I + Math.cos(k) * S, Y + Math.sin(k) * S)
+            }
+            l.closePath(),
+            l.fill()
+        }
+          , v = Math.min(h, m) / 2
+          , M = (f - o) / 2;
+        s / 2 - v - d * .5 > t * .6 && T(s / 2 - v - d * .42, M - d * .08, d * .16),
+        s / 2 + v + d * .5 < s - t * .6 && T(s / 2 + v + d * .42, M + d * .06, d * .13);
+        const S = (a ? 62 : 124) * q
+          , z = {}
+          , hits = [];
+        ["email", "linkedin", "github", "leetcode", "resume"].forEach(I => z[I] = Ze(I, S));
+        const note = ["Let’s turn vision", "into code."]
+          , body = "Available for internships, research collaborations, and ambitious product builds."
+          , draw = (I, Y, H) => {
+            l.save(),
+            l.shadowColor = "rgba(60,40,20,.24)",
+            l.shadowBlur = 7 * q,
+            l.shadowOffsetY = 3 * q,
+            l.drawImage(z[I].canvas, Y - z[I].w / 2, H - z[I].h / 2, z[I].w, z[I].h),
+            l.restore(),
+            hits.push({
+                id: I,
+                x: Y,
+                y: H,
+                w: z[I].w,
+                h: z[I].h
+            })
+        };
+        let stamp;
+        if (!a) {
+            const X = s * .565
+              , L = t
+              , j = X - 30 * q
+              , O = X + 30 * q
+              , G = s - t
+              , U = (O + G) / 2
+              , bottom = c - t * .8;
+            l.fillStyle = "rgba(70,45,0,.32)";
+            for (let I = f + 22 * q; I < bottom; I += 9 * q)
+                l.beginPath(),
+                l.arc(X, I, 1.6 * q, 0, C),
+                l.fill();
+            let hs = 54 * q;
+            l.font = `400 ${hs}px 'Yellowtail', cursive`;
+            const noteMax = j - L
+              , mw = Math.max(...note.map(I => l.measureText(I).width));
+            mw > noteMax && (hs *= noteMax / mw,
+            l.font = `400 ${hs}px 'Yellowtail', cursive`);
+            const nlh = hs * 1.04
+              , bs = 18.5 * q
+              , blh = bs * 1.5;
+            l.font = `500 ${bs}px 'Geist'`;
+            const lines = ge(l, body, Math.min(noteMax, 430 * q))
+              , nh = note.length * nlh + 16 * q + lines.length * blh
+              , top = f + (bottom - f - nh) / 2;
+            l.textAlign = "left",
+            l.textBaseline = "top",
+            l.fillStyle = V.blue,
+            l.font = `400 ${hs}px 'Yellowtail', cursive`;
+            note.forEach( (I, Y) => l.fillText(I, L, top + Y * nlh) );
+            l.font = `500 ${bs}px 'Geist'`,
+            l.fillStyle = "#2b2824";
+            lines.forEach( (I, Y) => l.fillText(I, L, top + note.length * nlh + 16 * q + Y * blh) );
+            const hiSize = 44 * q
+              , hiH = hiSize * 1.15
+              , gap1 = 14 * q
+              , gap2 = 24 * q
+              , rowGap = 12 * q
+              , r1 = Math.max(z.linkedin.h, z.github.h)
+              , r2 = Math.max(z.leetcode.h, z.resume.h)
+              , rh = hiH + gap1 + z.email.h + gap2 + r1 + rowGap + r2
+              , rt = f + (bottom - f - rh) / 2;
+            l.textAlign = "center",
+            l.textBaseline = "alphabetic",
+            l.font = `400 ${hiSize}px 'Yellowtail', cursive`,
+            l.fillStyle = V.blue,
+            l.fillText("Say hi to me", U, rt + hiSize * .82);
+            const ey = rt + hiH + gap1 + z.email.h / 2;
+            draw("email", U, ey);
+            const gt = ey + z.email.h / 2 + gap2
+              , dx = S * .78
+              , y1 = gt + r1 / 2
+              , y2 = gt + r1 + rowGap + r2 / 2;
+            draw("linkedin", U - dx, y1),
+            draw("github", U + dx, y1),
+            draw("leetcode", U - dx, y2),
+            draw("resume", U + dx, y2),
+            stamp = {
+                x: U + 20 * q,
+                y: ey + z.email.h / 2 + 12 * q
+            }
+        } else {
+            const noteMax = s - t * 2
+              , bottom = c - t * .7
+              , gap2 = 12 * q
+              , rowGap = 10 * q
+              , hiGap = 12 * q
+              , sep = 10 * q
+              , afterHi = 8 * q
+              , hiSize = 30 * q
+              , dx = S * .9
+              , r1 = Math.max(z.linkedin.h, z.github.h)
+              , r2 = Math.max(z.leetcode.h, z.resume.h);
+            let hs = 27 * q;
+            l.font = `400 ${hs}px 'Yellowtail', cursive`;
+            const mw = Math.max(...note.map(I => l.measureText(I).width));
+            mw > noteMax && (hs *= noteMax / mw,
+            l.font = `400 ${hs}px 'Yellowtail', cursive`);
+            const nlh = hs * 1.06
+              , bs = 12.5 * q
+              , blh = bs * 1.45;
+            l.font = `500 ${bs}px 'Geist'`;
+            const lines = ge(l, body, noteMax)
+              , nh = note.length * nlh + 6 * q + lines.length * blh
+              , block = nh + sep + hiGap + hiSize * 1.2 + afterHi + z.email.h + gap2 + r1 + rowGap + r2
+              , top = f + Math.max(14 * q, (bottom - f - block) / 2)
+              , dy = top + nh + sep
+              , hiTop = dy + hiGap
+              , ey = hiTop + hiSize * 1.2 + afterHi + z.email.h / 2
+              , gt = ey + z.email.h / 2 + gap2
+              , y1 = gt + r1 / 2
+              , y2 = gt + r1 + rowGap + r2 / 2;
+            l.textAlign = "left",
+            l.textBaseline = "top",
+            l.fillStyle = V.blue,
+            l.font = `400 ${hs}px 'Yellowtail', cursive`;
+            note.forEach( (I, Y) => l.fillText(I, t, top + Y * nlh) );
+            l.font = `500 ${bs}px 'Geist'`,
+            l.fillStyle = "#2b2824";
+            lines.forEach( (I, Y) => l.fillText(I, t, top + note.length * nlh + 6 * q + Y * blh) );
+            l.fillStyle = "rgba(70,45,0,.32)";
+            for (let I = t; I <= s - t; I += 9 * q)
+                l.beginPath(),
+                l.arc(I, dy, 1.6 * q, 0, C),
+                l.fill();
+            l.textAlign = "center",
+            l.textBaseline = "alphabetic",
+            l.font = `400 ${hiSize}px 'Yellowtail', cursive`,
+            l.fillStyle = V.blue,
+            l.fillText("Say hi to me", s / 2, hiTop + hiSize * .82);
+            draw("email", s / 2, ey),
+            draw("linkedin", s / 2 - dx, y1),
+            draw("github", s / 2 + dx, y1),
+            draw("leetcode", s / 2 - dx, y2),
+            draw("resume", s / 2 + dx, y2),
+            stamp = {
+                x: s / 2 + 14 * q,
+                y: ey + z.email.h / 2 + 6 * q
+            }
+        }
+        return l.globalCompositeOperation = "destination-in",
+        l.fillStyle = "#000",
+        W(l, 0, 0, s, c, (a ? 12 : 16) * q),
+        l.fill(),
+        {
+            canvas: n,
+            W: s,
+            H: c,
+            hits: hits,
+            stamp: stamp
+        }
+    }
     function Xe(e, s) {
         const r = P(e * 3, s * 3)
           , t = r.getContext("2d");
@@ -1638,6 +1849,7 @@ window.Print = ( () => {
         paper: Q,
         postmark: ue,
         stickerSheet: je,
+        contactPage: contactPage,
         blankSticker: Xe,
         contactSticker: Ze,
         inkStamp: ze,
