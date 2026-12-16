@@ -39,7 +39,8 @@ Case pages are normally opened inside the main site (`/?embed`/minimal flow). Lo
 ## Assets & disclosures
 
 - **Stock imagery:** the hero background film/photos (`hero*.mp4`, `hero*-poster.jpg`, `hero-intro-poster.jpg`) and the polaroid photos (`photos/1.jpg`–`5.jpg`) are decorative stock nature/object photos from Unsplash. They are not photos of Sweety.
-- **Generated art:** project stamps (`stamps/`), client/sticker art (`clients/`), favicon/apple icon, case OG images (`work/og/`), `og-postcard.jpg` and `work/thumbs/` were generated programmatically for this site from the verified data; they are not screenshots of real apps or real client logos.
+- **Project stamps:** the five artwork posters (`stamps/`, `stamps/mini/`, plus the gingham previews in `work/og/` and `work/thumbs/`) are recoloured versions of Sweety's own supplied poster illustrations — linework, lettering and layout are unchanged, only the ink colours were swapped so each project has its own palette. They are illustrated stamps, not screenshots of real apps.
+- **Generated art:** client/sticker art (`clients/`), favicon/apple icon and `og-postcard.jpg` were generated programmatically for this site from the verified data; they are not real client logos or photos.
 - **Résumé:** `resume.pdf` was rebuilt as a one-page résumé using only the verified fields in `portfolio.ts` (the placeholder draft that shipped with the earlier scaffold, containing sample links and projects, is not used).
 - **External requests:** Google Fonts only (plus the Sentinel live link when clicked).
 
