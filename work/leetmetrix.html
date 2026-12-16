@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LeetMetrix — Data-Driven Progress Tracker — Sweety Gupta</title>
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<meta name="description" content="React.js dashboard that fetches LeetCode stats for any public username and shows an interactive pie chart of Easy/Medium/Hard distribution. Uses LocalStorage caching to cut redundant network calls.">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Sweety Gupta">
+<meta property="og:title" content="LeetMetrix — Sweety Gupta">
+<meta property="og:description" content="React.js dashboard that fetches LeetCode stats for any public username and shows an interactive pie chart of Easy/Medium/Hard distribution. Uses LocalStorage caching to cut redundant network calls.">
+<meta property="og:image" content="og/leetmetrix.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="LeetMetrix stamp on a red gingham mat">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="LeetMetrix — Sweety Gupta">
+<meta name="twitter:description" content="React.js dashboard that fetches LeetCode stats for any public username and shows an interactive pie chart of Easy/Medium/Hard distribution. Uses LocalStorage caching to cut redundant network calls.">
+<meta name="twitter:image" content="og/leetmetrix.jpg">
+<script>/[?&]embed/.test(location.search)&&document.documentElement.classList.add("embed");</script>
+<!-- opened on its own, this page is the letter's address: people go to the picnic, with it open; link previews still read this page -->
+<script>!/[?&](embed|minimal)/.test(location.search)&&window.top===window&&location.replace("/#leetmetrix");</script>
+<!-- opened from the minimal portfolio, it stays there: on that paper, in the theme picked there, and every way out leads back to it -->
+<script>if(/[?&]minimal/.test(location.search)){const e=document.documentElement;let t=null;try{t=localStorage.getItem("minimal-theme")}catch{}e.classList.add("minimal"),e.dataset.theme=t==="dark"||t!=="light"&&matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Yellowtail&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="case.css">
+<noscript><style>.rv{opacity:1;transform:none}</style></noscript>
+</head>
+<body>
+
+<button class="back" type="button" id="back">&larr; Back</button>
+
+<article class="letter">
+  <header class="col">
+    <div class="lt-head">
+      <div>
+        <h1>LeetMetrix</h1>
+        <p class="lede">A data-driven progress tracker for LeetCode. Built with React.js, it fetches public statistics for any username and turns them into an interactive picture of progress.</p>
+        <span class="live off">No public live link yet</span>
+      </div>
+      <div class="lt-slot"><canvas class="lt-stamp" id="stamp" data-id="leetmetrix" aria-label="LeetMetrix stamp" role="img"></canvas><canvas class="lt-pm" id="pm" aria-hidden="true"></canvas></div>
+    </div>
+    <dl class="facts">
+      <div><dt>Category</dt><dd>Web Development</dd></div>
+      <div><dt>Focus</dt><dd>Coding progress</dd></div>
+      <div><dt>Built with</dt><dd>React.js</dd></div>
+      <div><dt>Data source</dt><dd>LeetCode public data</dd></div>
+      <div><dt>Caching</dt><dd>LocalStorage</dd></div>
+    </dl>
+  </header>
+
+  <!-- WHAT IT DOES -->
+  <section class="col rv">
+    <div class="head">
+      <h2>What it does</h2>
+      <p class="body">LeetMetrix takes a public LeetCode username and turns that account's public statistics into a clear, interactive dashboard. A pie chart breaks solved problems down by difficulty, and results are cached in LocalStorage to cut redundant network calls.</p>
+    </div>
+    <div class="grid3 after">
+      <div class="card"><h3>Any public username</h3><p>Fetches public LeetCode stats for any username you enter.</p></div>
+      <div class="card"><h3>Difficulty breakdown</h3><p>An interactive pie chart shows the Easy, Medium and Hard distribution.</p></div>
+      <div class="card"><h3>LocalStorage caching</h3><p>Results are cached locally to cut redundant network calls.</p></div>
+    </div>
+  </section>
+
+  <!-- INSIDE THE BUILD -->
+  <section class="col rv">
+    <div class="head">
+      <h2>Inside the build</h2>
+      <p class="body">LeetMetrix is a React.js application built around LeetCode's public data. The interface turns that data into a chart, while LocalStorage keeps a local cache between lookups.</p>
+    </div>
+    <div class="grid2 after">
+      <div class="card"><h3>React.js front end</h3><p>The dashboard interface is built with React.js.</p></div>
+      <div class="card"><h3>Data visualisation</h3><p>An interactive pie chart makes the Easy, Medium and Hard split readable at a glance.</p></div>
+    </div>
+    <ul class="chips after" aria-label="Technologies">
+      <li>React.js</li>
+      <li>LeetCode public data</li>
+      <li>LocalStorage</li>
+      <li>Data Visualization</li>
+    </ul>
+  </section>
+
+  <!-- WHERE IT STANDS -->
+  <section class="col rv">
+    <div class="head">
+      <h2>Where it stands</h2>
+      <p class="body">LeetMetrix is a portfolio project. There is no public live demo or repository link for it yet.</p>
+    </div>
+    <div class="grid2 after">
+      <div class="card"><h3>Live demo</h3><p>No public live demo has been published for LeetMetrix yet.</p></div>
+      <div class="card"><h3>Source code</h3><p>No public repository link has been added yet.</p></div>
+    </div>
+  </section>
+
+  <div class="nextp">
+    <a href="solo-leveling.html" data-go="solo-leveling">
+      <img src="../stamps/solo-leveling.webp" alt="Solo Leveling stamp">
+      <span class="t">Solo Leveling &rarr;</span>
+    </a>
+  </div>
+</article>
+
+<script src="../print.js"></script>
+<script src="letter.js"></script>
+</body>
+</html>

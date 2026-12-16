@@ -1,0 +1,125 @@
+/* The case-study letter — the same sheet of paper as the portfolio, with one column of writing on it.
+   type   h1 48 · h2 40 · h3 24 · body 18 · line 16 · label 14   (700 headings, 600 emphasis, 500 labels, 400 text)
+   space  section 144 · heading to intro 16 · intro to content 48 · inside cards 32 · gaps 24
+   colour ink for headings, ink2 for text, line for rules, cream cards; blue only for numbers and the postmark */
+:root{
+  --paper:#fbf7ec; --cream:#f6f0e0; --ink:#141210; --ink2:#5b554c; --line:#e4d9c2;
+  --blue:#1d3fa6;
+  --col:960px;
+  --ease:cubic-bezier(.4,0,.2,1);
+}
+*{box-sizing:border-box}
+body{margin:0; color:var(--ink); font-family:'Geist',system-ui,sans-serif; -webkit-font-smoothing:antialiased; overflow-x:hidden}
+img{display:block; max-width:100%}
+p, h1, h2, h3, ol, ul, dl, dd{margin:0}
+
+/* standalone, the letter lies on the red gingham mat; inside the picnic (?embed) the real mat shows through */
+body{background-color:#f9d4d5;
+  background-image:linear-gradient(90deg, rgba(204,26,46,.42) 50%, transparent 50%), linear-gradient(rgba(204,26,46,.42) 50%, transparent 50%);
+  background-size:88px 88px}
+html.embed, html.embed body{background:transparent}
+html.minimal, html.minimal body{background:#fbf7ec}
+html.minimal[data-theme="dark"]{--paper:#171512; --cream:#1f1c18; --ink:#f3ede0; --ink2:#9a9285; --line:#3a352d; --blue:#8fa8ff}
+html.minimal[data-theme="dark"], html.minimal[data-theme="dark"] body{background:#171512}
+.back{position:fixed; top:16px; left:16px; z-index:10; display:inline-flex; gap:8px; align-items:center; height:40px; padding:0 16px; border:0; border-radius:999px; background:var(--paper); color:var(--ink); font:500 15px/1 'Geist',system-ui,sans-serif; cursor:pointer;
+  box-shadow:0 1px 2px rgba(70,20,25,.2), 0 8px 20px rgba(70,20,25,.16); transition:transform .2s var(--ease)}
+.back:hover{transform:translateY(-1px)}
+
+/* ---------- the letter: one long sheet, everything written on it ---------- */
+.letter{position:relative; width:min(1180px, calc(100vw - 48px)); margin:max(96px, 14vh) auto 120px; padding:80px 80px 112px; background:var(--paper) var(--grain, none);
+  border-radius:3px; box-shadow:0 1px 1px rgba(70,20,25,.18), 0 10px 24px rgba(70,20,25,.18), 0 40px 80px -30px rgba(70,20,25,.35)}
+.col{max-width:var(--col); margin:0 auto}
+
+/* ---------- type ---------- */
+h1{font-weight:700; font-size:clamp(36px,4.4vw,48px); letter-spacing:-.035em; line-height:1.05}
+h2{font-weight:700; font-size:clamp(30px,3.6vw,40px); letter-spacing:-.03em; line-height:1.15}
+h3{font-weight:600; font-size:24px; letter-spacing:-.02em; line-height:1.3}
+.body{font-size:18px; line-height:1.65; color:var(--ink2)}
+.body + .body{margin-top:16px}
+.body b{color:var(--ink); font-weight:600}
+.label{font-size:14px; font-weight:500; color:var(--ink2)}
+.num{font-family:'Yellowtail',cursive; color:var(--blue); font-size:32px; line-height:1}
+
+/* ---------- hero ---------- */
+.lt-head{display:grid; grid-template-columns:1fr auto; gap:48px; align-items:start}
+.lt-head h1{margin-top:48px}
+.lt-head .lede{margin-top:16px; max-width:560px; font-size:20px; line-height:1.55; color:var(--ink2)}
+.live{margin-top:32px; display:inline-flex; gap:10px; align-items:center; height:52px; padding:0 24px; border-radius:999px; background:var(--ink); color:var(--paper); font-size:16px; font-weight:600; text-decoration:none; transition:transform .2s var(--ease)}
+.live:hover{transform:translateY(-1px)}
+.live.off{background:transparent; color:var(--ink2); border:1px solid var(--line); font-weight:500}
+.live.off:hover{transform:none}
+/* the stamp, stuck down in the top corner, and the postmark struck across it onto the paper */
+.lt-slot{position:relative; width:clamp(170px,20vw,240px); margin:-16px -16px 0 0}
+.lt-stamp{display:block; width:100%; aspect-ratio:440/308; transform:rotate(3deg); filter:drop-shadow(0 1px 1px rgba(60,40,0,.25)) drop-shadow(0 3px 6px rgba(60,40,0,.12))}
+html.embed .lt-stamp{opacity:0}
+.lt-pm{position:absolute; right:58%; top:52%; width:118%; pointer-events:none; opacity:0; transform:rotate(-9deg); transform-origin:85% 50%}
+.lt-pm.on{animation:strike .45s cubic-bezier(.3,1.4,.5,1) both}
+@keyframes strike{from{opacity:0; transform:rotate(-9deg) scale(1.5)} to{opacity:.88; transform:rotate(-9deg) scale(1)}}
+.facts{margin-top:64px; display:grid; grid-template-columns:repeat(5, minmax(0,1fr)); gap:0 32px}
+.facts div{padding:20px 0 22px}
+.facts dt{font-size:14px; font-weight:500; color:var(--ink2)}
+.facts dd{margin-top:6px; font-size:16px; font-weight:600; line-height:1.4}
+
+/* ---------- sections ---------- */
+section{padding-top:144px}
+.head{max-width:680px}
+.head .body{margin-top:16px}
+.after{margin-top:48px}
+.card{background:var(--cream); border:1px solid var(--line); border-radius:20px; padding:32px}
+.card h3{font-size:20px}
+.card p{margin-top:8px; font-size:16px; line-height:1.6; color:var(--ink2)}
+.grid2{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:24px}
+.grid3{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:24px}
+
+/* stacks and tools, written as small tags under a section */
+.chips{display:flex; flex-wrap:wrap; gap:10px; margin-top:24px; padding:0; list-style:none}
+.chips li{display:inline-flex; align-items:center; min-height:36px; padding:0 16px; border-radius:999px; background:var(--cream); border:1px solid var(--line); font-size:15px; font-weight:500; color:var(--ink2)}
+
+/* a numbered list of duties or steps */
+.measure{list-style:none; padding:0; border-top:1px solid var(--ink)}
+.measure li{display:grid; grid-template-columns:56px minmax(0,1fr); align-items:baseline; padding:18px 0; border-bottom:1px solid var(--line); font-size:16px; line-height:1.6; color:var(--ink2)}
+.measure li .num{font-size:28px}
+
+.sub{margin-top:72px}
+.sub > h3{margin-bottom:24px}
+
+/* ---------- where it stands ---------- */
+.standing{padding:32px; border-radius:20px; background:var(--cream); border:1px solid var(--line)}
+.standing h3{font-size:20px}
+.standing .body{margin-top:8px; font-size:16px; line-height:1.6}
+.standing .chips{margin-top:20px}
+
+/* ---------- next ---------- */
+.nextp{margin-top:144px; padding-top:72px; border-top:1px solid var(--line); text-align:center}
+.nextp a{color:inherit; text-decoration:none; display:inline-flex; flex-direction:column; align-items:center; gap:24px}
+.nextp img{width:200px; transform:rotate(3deg); transition:transform .4s var(--ease); filter:drop-shadow(0 2px 2px rgba(60,40,0,.25)) drop-shadow(0 12px 18px rgba(60,40,0,.18))}
+.nextp a:hover img{transform:rotate(-2deg) scale(1.04)}
+.nextp .t{font-weight:700; font-size:32px; letter-spacing:-.03em}
+
+/* reveal on scroll */
+.rv{opacity:0; transform:translateY(24px); transition:opacity .8s var(--ease), transform .8s var(--ease)}
+.rv.in{opacity:1; transform:none}
+@media (prefers-reduced-motion: reduce){
+  .rv{opacity:1; transform:none; transition:none}
+  .lt-pm.on{animation:none; opacity:.88}
+  .nextp img, .live, .back{transition:none}
+}
+
+@media (max-width: 1000px){
+  .letter{padding:64px 48px 96px}
+  .facts{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media (max-width: 760px){
+  .letter{width:calc(100vw - 24px); padding:56px 24px 72px; margin-top:76px}
+  .lt-head{grid-template-columns:1fr; gap:0}
+  .lt-slot{grid-row:1; justify-self:end; width:150px; margin:-32px -8px 0 0}
+  .lt-head h1{margin-top:16px}
+  .lt-head .lede{font-size:18px}
+  .facts{grid-template-columns:1fr 1fr; gap:0 24px}
+  .facts div{padding:16px 0}
+  section{padding-top:96px}
+  .grid2, .grid3{grid-template-columns:minmax(0,1fr); gap:24px}
+  .card, .standing{padding:24px}
+  .nextp{margin-top:96px; padding-top:56px}
+  .nextp .t{font-size:26px}
+}
