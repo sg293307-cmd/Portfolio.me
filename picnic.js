@@ -8,8 +8,8 @@
       , Ve = t => 1 - Math.pow(1 - t, 3)
       , gn = t => 1 + 2.4 * Math.pow(t - 1, 3) + 1.4 * Math.pow(t - 1, 2)
       , St = t => t * t * (3 - 2 * t)
-      , Fs = "I'm a Computer Science undergraduate at NIT Patna with 320+ LeetCode problems solved. I build full-stack web apps, data-driven dashboards and AI-integrated solutions — with a growing focus on machine learning and deep learning."
-      , Xs = ["Sweety Gupta", "Computer Science Undergrad", "NIT Patna · Class of 2029"]
+      , Fs = "I'm a Computer Science undergraduate at NIT Patna, a Full-Stack Developer, and a DSA enthusiast. I'm passionate about building scalable web applications, exploring AI-powered solutions, and solving challenging problems. I enjoy turning creative ideas into functional, user-focused products while continuously learning and exploring new technologies."
+      , Xs = ["Sweety Gupta", "Computer Science Undergrad", "NIT Patna · 2029"]
       , Vt = {
         id: "sentinel",
         name: "Sentinel",
