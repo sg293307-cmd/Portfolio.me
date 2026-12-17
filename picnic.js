@@ -58,29 +58,29 @@
     }]
       , vn = [-.035, .045, -.03, .04, -.025, .05, -.04, .035]
       , Ee = [{
-        name: "Smart India Hackathon · PS 188",
-        role: "Achievement",
-        client: "sih",
-        quote: "Built Sentinel, an AI document verification and biometric screening portal for Smart India Hackathon Problem Statement 188 — with AI document forensics, tamper-detection analytics, facial verification scores and automated validation workflows that flag suspicious credentials."
-    }, {
-        name: "320+ LeetCode problems",
-        role: "Problem solving · @sweetygupta02",
+        name: "Competitive Programmer",
+        role: "LeetCode · @sweetygupta02",
         client: "leetcode",
-        quote: "Consistent practice across arrays, strings, linked lists, stacks, queues, trees, graphs, recursion, dynamic programming and sorting & searching — 320+ problems solved on LeetCode."
+        quote: "323 problems solved on LeetCode — 180 easy, 127 medium and 16 hard — with consistent practice across arrays, strings, linked lists, stacks, queues, trees, graphs, recursion, dynamic programming and sorting & searching."
+    }, {
+        name: "Open Source Contributor",
+        role: "14 merged PRs · 5 repositories",
+        client: "github",
+        quote: "Merged pull requests across the NIT Patna Coding Club website, TeamStateLess, NexusForce, hack-o-fest and Cara — contributing event pages, developer profiles, UI fixes and feature updates to community projects."
+    }, {
+        name: "Web Team Lead · TeamStateLess",
+        role: "Web & Coding Club, NIT Patna",
+        client: "webcoding",
+        quote: "Leading the TeamStateLess web team at NIT Patna — coordinating frontend development, shared codebases and technical initiatives for the Web & Coding Club."
     }, {
         name: "B.Tech CSE · NIT Patna",
         role: "Education · CGPA 8.0/10",
         client: "nitpatna",
         quote: "Computer Science and Engineering undergraduate at the National Institute of Technology, Patna, expected to graduate in 2029, with a strong focus on programming fundamentals, data structures and algorithms."
-    }, {
-        name: "Web Master & Technical Developer",
-        role: "Web & Coding Club · Robotics Club, NIT Patna",
-        client: "webcoding",
-        quote: "Since 2025, leading frontend development for the clubs' web platforms, coordinating technical workshops, managing hackathon portals and maintaining shared codebases at NIT Patna."
     }]
       , Jn = [-.04, .035, -.03, .045, -.02, .03]
       , Pe = ["nitpatna", "webcoding", "robotics", "sih", "leetcode", "python", "react", "nextjs", "firebase", "github"]
-      , Zn = Pe.filter(t => !Ee.some(n => n.client === t))
+      , Zn = [] // no loose stickers: each milestone poster gets exactly one corner sticker
       , Qn = [-.12, .18, -.06, .1, -.2, .07, .14, -.1]
       , bn = [["S", {
         family: "Shrikhand",
