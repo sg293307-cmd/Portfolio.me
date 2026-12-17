@@ -1418,7 +1418,7 @@ window.Print = ( () => {
         l.closePath(),
         l.fillStyle = V.blue,
         l.fill();
-        const title = "Be the next sticker.";
+        const title = "Let’s work together.";
         let d = (a ? 31 : 62) * q;
         l.font = `400 ${d}px 'Yellowtail', cursive`;
         const h = l.measureText(title).width
@@ -1450,7 +1450,7 @@ window.Print = ( () => {
         const S = (a ? 62 : 124) * q
           , z = {}
           , hits = [];
-        ["email", "linkedin", "github", "leetcode", "resume"].forEach(I => z[I] = Ze(I, S));
+        ["email", "linkedin", "github", "instagram", "resume"].forEach(I => z[I] = Ze(I, S));
         const note = ["Let’s turn vision", "into code."]
           , body = "Available for internships, research collaborations, and ambitious product builds."
           , draw = (I, Y, H) => {
@@ -1509,7 +1509,7 @@ window.Print = ( () => {
               , gap2 = 24 * q
               , rowGap = 12 * q
               , r1 = Math.max(z.linkedin.h, z.github.h)
-              , r2 = Math.max(z.leetcode.h, z.resume.h)
+              , r2 = Math.max(z.instagram.h, z.resume.h)
               , rh = hiH + gap1 + z.email.h + gap2 + r1 + rowGap + r2
               , rt = f + (bottom - f - rh) / 2;
             l.textAlign = "center",
@@ -1525,7 +1525,7 @@ window.Print = ( () => {
               , y2 = gt + r1 + rowGap + r2 / 2;
             draw("linkedin", U - dx, y1),
             draw("github", U + dx, y1),
-            draw("leetcode", U - dx, y2),
+            draw("instagram", U - dx, y2),
             draw("resume", U + dx, y2),
             stamp = {
                 x: U + 20 * q,
@@ -1542,7 +1542,7 @@ window.Print = ( () => {
               , hiSize = 30 * q
               , dx = S * .9
               , r1 = Math.max(z.linkedin.h, z.github.h)
-              , r2 = Math.max(z.leetcode.h, z.resume.h);
+              , r2 = Math.max(z.instagram.h, z.resume.h);
             let hs = 27 * q;
             l.font = `400 ${hs}px 'Yellowtail', cursive`;
             const mw = Math.max(...note.map(I => l.measureText(I).width));
@@ -1583,7 +1583,7 @@ window.Print = ( () => {
             draw("email", s / 2, ey),
             draw("linkedin", s / 2 - dx, y1),
             draw("github", s / 2 + dx, y1),
-            draw("leetcode", s / 2 - dx, y2),
+            draw("instagram", s / 2 - dx, y2),
             draw("resume", s / 2 + dx, y2),
             stamp = {
                 x: s / 2 + 14 * q,
@@ -1601,6 +1601,483 @@ window.Print = ( () => {
             hits: hits,
             stamp: stamp
         }
+    }
+    /* The profiles sheet replaces the old "Be the next sticker." sheet: one folder-shaped
+       card over a cream backing, with the supplied green cutting mat
+       (clients/cutting-mat.jpg) as the folder material. It carries only Sweety's real GitHub
+       data (@sg293307-cmd): 107 contributions in the last year, 3-day current streak, 3-day
+       longest streak, 65 public commits in the last year and the 53-week contribution
+       calendar (GH_LEVELS). LeetCode is intentionally not shown here. */
+    const GH_LEVELS = "00011000000001100000000000000000000000000000000000000000000000000000000000000000000000100111011100000000000000000000102400000000000000000000000000000000000001022001300100001101000100001002101000000000000000000000000000000000000000000000000000000000000000000000000000100000000000000000000000000000000000000000000000000000000001000000000000000000000000000000000000110012200"
+      , GH_MONTHS = [[2, "Jan"], [7, "Feb"], [11, "Mar"], [15, "Apr"], [19, "May"], [24, "Jun"], [28, "Jul"], [32, "Aug"], [37, "Sep"], [41, "Oct"], [46, "Nov"], [50, "Dec"]];
+    function profileSheet({W: s, H: c, K: r, mat: bg}) {
+        const n = P(s * r, Math.round(c * r))
+          , l = n.getContext("2d")
+          , compact = s < 520
+          , k = compact ? s / 366 : s / 979;
+        l.scale(r, r),
+        l.textBaseline = "alphabetic",
+        l.textAlign = "left";
+        const C = {
+            cream: "#f1ecdf",
+            orange: "#e8852f",
+            accent: "#ffab5d",
+            muted: "#9ba8ab",
+            dim: "#829195",
+            tile: "#081318",
+            tileLine: "rgba(255,255,255,.09)",
+            chipBg: "#f1ebda",
+            chipInk: "#132022",
+            levels: ["#13222a", "#356780", "#b7652c", "#ee8e3a", "#f2ecdd"]
+        }
+          , GH = {
+            id: "github",
+            url: "https://github.com/sg293307-cmd",
+            eyebrow: "01 // OPEN SOURCE",
+            handle: "@SG293307-CMD ↗",
+            title: "BUILDING IN PUBLIC.",
+            tiles: [["107", "CONTRIBUTIONS · 1Y", C.cream], ["3", "CURRENT STREAK", C.orange], ["3", "LONGEST STREAK", C.cream], ["65", "COMMITS · 1Y (PUBLIC)", C.cream]]
+        }
+          , hits = []
+          , box = (x, y, w, h, rad) => {
+            W(l, x, y, w, h, Math.max(0, Math.min(rad, w / 2, h / 2)))
+        }
+          , font = (weight, size, fam) => {
+            l.font = `${weight} ${size}px ${fam === "disp" ? "'Bebas Neue', 'Arial Narrow', sans-serif" : fam === "mono" ? "'Geist Mono', ui-monospace, monospace" : "'Geist', sans-serif"}`
+        }
+          , tw = (str, gap = 0) => {
+            const a = [...str];
+            return a.reduce( (sum, ch) => sum + l.measureText(ch).width, 0) + gap * Math.max(0, a.length - 1)
+        }
+          , label = (str, x, y, gap = 0, align = "left") => {
+            const w = tw(str, gap)
+              , x0 = align === "center" ? x - w / 2 : align === "right" ? x - w : x;
+            return F(l, str, x0, y, gap, "left"),
+            w
+        }
+          , fitLabel = (str, x, y, maxW, size, gap, align, color) => {
+            font(500, size, "mono");
+            let g = gap;
+            for (; g > 0 && tw(str, g) > maxW; )
+                g *= .8;
+            let z = size;
+            for (; tw(str, g) > maxW && z > size * .7; )
+                z *= .94,
+                font(500, z, "mono");
+            l.fillStyle = color,
+            label(str, x, y, g, align)
+        };
+        /* Folder geometry: a rounded front with a raised top-left tab, on a cream backing
+           that peeks out above and to the right (as in the reference folder). */
+        const m = (compact ? 16 : 22) * k
+          , backX = (compact ? 8 : 11) * k
+          , backY = (compact ? 6 : 8) * k
+          , tabH = (compact ? 48 : 62) * k
+          , fx = m
+          , top = m
+          , fy = m + tabH
+          , fw = s - 2 * m - backX
+          , fh = c - 2 * m - backY - tabH
+          , R = (compact ? 15 : 20) * k
+          , tabW = fw * (compact ? .46 : .28)
+          , neck = (compact ? 12 : 17) * k
+          , u = Math.min(k, fh / (compact ? 374 : 506))
+          , traceFolder = () => {
+            const rr = Math.min(R, fw / 4, fh / 4)
+              , t1 = Math.min(14 * k, tabH * .32)
+              , t2 = Math.min(13 * k, tabH * .3);
+            l.beginPath(),
+            l.moveTo(fx + rr, fy + fh),
+            l.lineTo(fx + fw - rr, fy + fh),
+            l.quadraticCurveTo(fx + fw, fy + fh, fx + fw, fy + fh - rr),
+            l.lineTo(fx + fw, fy + rr),
+            l.quadraticCurveTo(fx + fw, fy, fx + fw - rr, fy),
+            l.lineTo(fx + tabW + neck, fy),
+            l.bezierCurveTo(fx + tabW + neck * .32, fy, fx + tabW, fy - tabH * .26, fx + tabW, fy - tabH * .55),
+            l.lineTo(fx + tabW, top + t2),
+            l.quadraticCurveTo(fx + tabW, top, fx + tabW - t2, top),
+            l.lineTo(fx + rr, top),
+            l.quadraticCurveTo(fx, top, fx, top + t1),
+            l.lineTo(fx, fy + fh - rr),
+            l.quadraticCurveTo(fx, fy + fh, fx + rr, fy + fh),
+            l.closePath()
+        };
+        // Cream backing sheet peeking out above and to the right of the folder.
+        const bx = fx
+          , by = top + 2 * k
+          , bw = fw + backX
+          , bh = fy + fh + backY - by
+          , paper = l.createLinearGradient(0, by, 0, by + bh);
+        paper.addColorStop(0, "#f6f1e4"),
+        paper.addColorStop(.55, "#efe9da"),
+        paper.addColorStop(1, "#e6dfcd"),
+        l.save(),
+        l.shadowColor = "rgba(5,15,9,.42)",
+        l.shadowBlur = 16 * k,
+        l.shadowOffsetY = 7 * k,
+        box(bx, by, bw, bh, R),
+        l.fillStyle = paper,
+        l.fill(),
+        l.restore();
+        box(bx + .5, by + .5, bw - 1, bh - 1, R),
+        l.strokeStyle = "rgba(255,255,255,.5)",
+        l.lineWidth = 1,
+        l.stroke();
+        // Folder silhouette: soft shadow, then the cutting mat clipped to the shape.
+        l.save(),
+        l.shadowColor = "rgba(3,12,7,.46)",
+        l.shadowBlur = 15 * k,
+        l.shadowOffsetY = 5 * k,
+        traceFolder(),
+        l.fillStyle = "#35624a",
+        l.fill(),
+        l.restore();
+        l.save(),
+        traceFolder(),
+        l.clip();
+        if (bg && bg.width) {
+            const iw = bg.width, ih = bg.height
+              , dw = fw, dh = tabH + fh
+              , sc = Math.max(dw / iw, dh / ih)
+              , sw = dw / sc, sh = dh / sc
+              , sx = compact ? (iw - sw) / 2 : 0;
+            l.imageSmoothingEnabled = true,
+            l.imageSmoothingQuality = "high",
+            l.drawImage(bg, sx, 0, sw, sh, fx, top, dw, dh)
+        } else
+            l.fillStyle = "#3b6a50",
+            l.fillRect(fx, top, fw, tabH + fh);
+        {
+            const g = l.createLinearGradient(0, top, 0, top + tabH + fh);
+            g.addColorStop(0, "rgba(255,255,255,.05)"),
+            g.addColorStop(.22, "rgba(255,255,255,0)"),
+            g.addColorStop(1, "rgba(3,16,9,.14)"),
+            l.fillStyle = g,
+            l.fillRect(fx, top, fw, tabH + fh)
+        }
+        l.restore();
+        l.save(),
+        traceFolder(),
+        l.strokeStyle = "rgba(246,241,227,.55)",
+        l.lineWidth = Math.max(1, 1.2 * k),
+        l.lineJoin = "round",
+        l.stroke(),
+        l.restore();
+        // Script tab label, like the reference folder.
+        l.save(),
+        l.font = `400 ${(compact ? 29 : 40) * k}px 'Yellowtail', cursive`,
+        l.fillStyle = C.cream,
+        l.shadowColor = "rgba(3,15,8,.55)",
+        l.shadowBlur = 4 * k,
+        l.shadowOffsetY = 1.5 * k,
+        l.textAlign = "left",
+        l.fillText("GitHub", fx + (compact ? 18 : 25) * k, top + tabH * .725),
+        l.restore();
+        const tile = (x, y, w, h, sv, value, lab, color) => {
+            const rad = Math.max(2.5, Math.min(4.2 * sv, w * .05, h * .08))
+              , p = Math.min(14 * sv, w * .1, h * .16)
+              , num = Math.min(56 * sv, h * .58)
+              , labSize = Math.min(8.7 * sv, h * .17, w * .085)
+              , labGap = Math.min(1 * sv, labSize * .15);
+            l.save(),
+            l.shadowColor = "rgba(3,12,8,.42)",
+            l.shadowBlur = 9 * sv,
+            l.shadowOffsetY = 3 * sv,
+            box(x, y, w, h, rad),
+            l.fillStyle = C.tile,
+            l.fill(),
+            l.restore();
+            box(x + .5, y + .5, w - 1, h - 1, rad),
+            l.strokeStyle = C.tileLine,
+            l.lineWidth = 1,
+            l.stroke();
+            l.save(),
+            box(x, y, w, h, rad),
+            l.clip();
+            const g = l.createLinearGradient(0, y, 0, y + h);
+            g.addColorStop(0, "rgba(255,255,255,.04)"),
+            g.addColorStop(.5, "rgba(255,255,255,0)"),
+            l.fillStyle = g,
+            l.fillRect(x, y, w, h),
+            l.restore();
+            font(400, num, "disp"),
+            l.fillStyle = color,
+            l.textAlign = "left",
+            l.fillText(value, x + p, y + h * .62),
+            fitLabel(lab, x + p, y + h * .85, w - p * 1.7, labSize, labGap, "left", C.muted)
+        }
+          , panel = (x, y, w, h, rad, sv) => {
+            l.save(),
+            l.shadowColor = "rgba(3,12,8,.44)",
+            l.shadowBlur = 12 * sv,
+            l.shadowOffsetY = 4 * sv,
+            box(x, y, w, h, rad),
+            l.fillStyle = C.tile,
+            l.fill(),
+            l.restore();
+            box(x + .5, y + .5, w - 1, h - 1, rad),
+            l.strokeStyle = C.tileLine,
+            l.lineWidth = 1,
+            l.stroke();
+            l.save(),
+            box(x, y, w, h, rad),
+            l.clip();
+            const g = l.createLinearGradient(0, y, 0, y + h);
+            g.addColorStop(0, "rgba(255,255,255,.035)"),
+            g.addColorStop(.45, "rgba(255,255,255,0)"),
+            l.fillStyle = g,
+            l.fillRect(x, y, w, h),
+            l.restore()
+        }
+          , drawHead = (x, y, innerW, sv, big) => {
+            const chipH = (big ? 21 : 17) * sv
+              , chipF = (big ? 9.6 : 7.3) * sv
+              , chipP = (big ? 9 : 6) * sv
+              , gapC = (big ? .9 : .5) * sv;
+            font(500, chipF, "mono");
+            const chipW = tw(GH.handle, gapC) + chipP * 2
+              , chipX = x + innerW - chipW;
+            l.save(),
+            l.shadowColor = "rgba(3,12,7,.4)",
+            l.shadowBlur = 6 * sv,
+            l.shadowOffsetY = 2 * sv,
+            box(chipX, y, chipW, chipH, 3.2 * sv),
+            l.fillStyle = C.chipBg,
+            l.fill(),
+            l.restore();
+            l.fillStyle = C.chipInk,
+            label(GH.handle, chipX + chipP, y + chipH * .5 + chipF * .36, gapC);
+            const barW = (big ? 24 : 14) * sv
+              , barH = (big ? 2.2 : 1.8) * sv
+              , ex = x + barW + (big ? 9 : 5) * sv
+              , ef = (big ? 10.4 : 7.4) * sv;
+            l.fillStyle = C.accent,
+            box(x, y + chipH * .5 - barH / 2, barW, barH, barH),
+            l.fill();
+            l.save(),
+            l.shadowColor = "rgba(3,16,8,.55)",
+            l.shadowBlur = 3 * sv,
+            l.shadowOffsetY = 1 * sv,
+            fitLabel(GH.eyebrow, ex, y + chipH * .5 + ef * .36, chipX - 8 * sv - ex, ef, (big ? 1.35 : .75) * sv, "left", C.accent),
+            l.restore()
+        }
+          , drawTitle = (x, y, size, sv) => {
+            font(400, size, "disp"),
+            l.save(),
+            l.shadowColor = "rgba(2,14,7,.58)",
+            l.shadowBlur = 5 * sv,
+            l.shadowOffsetY = 2 * sv,
+            l.fillStyle = C.cream,
+            l.textAlign = "left",
+            l.fillText(GH.title, x, y),
+            l.restore()
+        }
+          , drawHeat = (x, y, w, h, sv, small) => {
+            const p = (small ? 9 : 16) * sv
+              , ix = x + p
+              , ir = x + w - p
+              , innerW = ir - ix
+              , hf = (small ? 7.3 : 9.6) * sv
+              , hgap = (small ? .75 : 1.05) * sv
+              , dotR = (small ? 2.4 : 3.1) * sv
+              , cy = y + p + (small ? 3.2 : 5) * sv
+              , sq = (small ? 6.4 : 8.2) * sv
+              , lTop = y + h - (small ? 8 : 12) * sv - sq
+              , lBase = lTop + sq - (small ? .9 : 1.1) * sv
+              , legendF = (small ? 6.4 : 8.2) * sv
+              , legendGap = (small ? .3 : .4) * sv
+              , dayW = (small ? 17 : 25) * sv
+              , gridX0 = ix + dayW
+              , gridW = ir - gridX0
+              , gap = (small ? 1.15 : 1.8) * sv
+              , MfontGap = (small ? .1 : .25) * sv
+              , regionTop = y + p + (small ? 14 : 21) * sv
+              , regionBottom = small ? lTop - 6 * sv : y + h - 57 * sv
+              , maxGridH = Math.max(12 * sv, regionBottom - regionTop - 12 * sv)
+              , cellW = (gridW - 52 * gap) / 53
+              , cellH = (maxGridH - 6 * gap) / 7
+              , cell = Math.max(1.6, Math.min(cellW, cellH))
+              , step = cell + gap
+              , gridWUsed = 53 * cell + 52 * gap
+              , gridH = 7 * cell + 6 * gap
+              , gridX = gridX0 + Math.max(0, (gridW - gridWUsed) / 2)
+              , blockH = 12 * sv + gridH
+              , blockTop = regionTop + Math.max(0, (regionBottom - regionTop - blockH) / 2)
+              , monthsBase = blockTop + (small ? 7.6 : 8.2) * sv
+              , gridY = blockTop + 12 * sv;
+            l.fillStyle = "rgba(232,133,47,.22)",
+            l.beginPath(),
+            l.arc(ix + dotR * 2.1, cy, dotR * 2.1, 0, Math.PI * 2),
+            l.fill(),
+            l.fillStyle = C.orange,
+            l.beginPath(),
+            l.arc(ix + dotR * 2.1, cy, dotR, 0, Math.PI * 2),
+            l.fill();
+            const tagW = small ? 0 : 74 * sv;
+            fitLabel("107 CONTRIBUTIONS · LAST YEAR", ix + dotR * 4.6 + (small ? 2 : 4) * sv, cy + hf * .36, innerW - dotR * 4.6 - tagW - 8 * sv, hf, hgap, "left", "#c9d1cf");
+            if (tagW) {
+                font(500, 8.2 * sv, "mono"),
+                l.fillStyle = C.dim,
+                label("53 WEEKS", ir, cy + 8.2 * sv * .36, .9 * sv, "right"),
+                l.fillStyle = "rgba(255,255,255,.07)",
+                l.fillRect(ix, y + p + 12.5 * sv, innerW, 1)
+            }
+            font(500, (small ? 6.2 : 7.9) * sv, "mono"),
+            l.fillStyle = C.dim;
+            let lastRight = -1e9;
+            GH_MONTHS.forEach( ([ci, name]) => {
+                const wL = tw(name, MfontGap);
+                let lx = gridX + ci * step;
+                lx + wL > gridX + gridWUsed && (lx = gridX + gridWUsed - wL),
+                lx > lastRight + (small ? 2 : 3) * sv && (label(name, lx, monthsBase, MfontGap),
+                lastRight = lx + wL)
+            }
+            );
+            font(500, (small ? 6.4 : 7.6) * sv, "mono"),
+            l.fillStyle = C.dim,
+            ["Mon", "Wed", "Fri"].forEach( (name, j) => {
+                const row = 1 + j * 2;
+                l.fillText(name, ix, gridY + row * step + cell * .5 + (small ? 2.2 : 2.7) * sv)
+            }
+            );
+            for (let ci = 0; ci < 53; ci++)
+                for (let ro = 0; ro < 7; ro++) {
+                    const lv = GH_LEVELS.charCodeAt(ci * 7 + ro) - 48;
+                    box(gridX + ci * step, gridY + ro * step, cell, cell, Math.min((small ? 1.1 : 1.4) * sv, cell * .26)),
+                    l.fillStyle = C.levels[lv] || C.levels[0],
+                    l.fill()
+                }
+            const lessW = tw("Less", legendGap) + (small ? 4 : 6) * sv
+              , sqGap = (small ? 2.2 : 3) * sv;
+            font(500, legendF, "mono"),
+            l.fillStyle = C.dim,
+            label("Less", gridX, lBase, legendGap);
+            for (let i = 0; i < 5; i++)
+                box(gridX + lessW + i * (sq + sqGap), lTop, sq, sq, (small ? 1.2 : 1.6) * sv),
+                l.fillStyle = C.levels[i],
+                l.fill();
+            l.fillStyle = C.dim,
+            label("More", gridX + lessW + 5 * (sq + sqGap) + (small ? 1.5 : 2) * sv, lBase, legendGap)
+        }
+          , fab = (x, y, size, sv) => {
+            l.save(),
+            l.shadowColor = "rgba(2,10,6,.45)",
+            l.shadowBlur = 8 * sv,
+            l.shadowOffsetY = 3 * sv,
+            box(x, y, size, size, 10 * sv),
+            l.fillStyle = "#efe8d8",
+            l.fill(),
+            l.restore();
+            const cx = x + size / 2
+              , cy = y + size / 2
+              , a = size * .2;
+            l.save(),
+            l.strokeStyle = "#15262c",
+            l.lineWidth = Math.max(1.5, 2.6 * sv),
+            l.lineCap = "round",
+            l.lineJoin = "round",
+            l.beginPath(),
+            l.moveTo(cx - a, cy + a),
+            l.lineTo(cx + a, cy - a),
+            l.moveTo(cx - a * .12, cy - a),
+            l.lineTo(cx + a, cy - a),
+            l.lineTo(cx + a, cy + a * .12),
+            l.stroke(),
+            l.restore()
+        };
+        if (compact) {
+            const padX = 20 * u
+              , ix = fx + padX
+              , iw = fw - padX * 2
+              , cTop = fy + 16 * u
+              , cBot = fy + fh - 16 * u
+              , chipH = 17 * u;
+            drawHead(ix, cTop, iw, u, false);
+            const headTop = cTop + chipH + 6 * u;
+            let hs = 33 * u;
+            for (font(400, hs, "disp"); tw(GH.title) > iw && hs > 16 * u; )
+                hs -= .5 * u,
+                font(400, hs, "disp");
+            drawTitle(ix, headTop + hs * .82, hs, u);
+            const tilesTop = headTop + hs + 9 * u
+              , gapT = 8 * u
+              , tileW = (iw - gapT) / 2
+              , tileH = 78 * u
+              , panelTop = tilesTop + tileH * 2 + gapT + 10 * u
+              , panelH = cBot - panelTop;
+            GH.tiles.forEach( (t, i) => tile(ix + i % 2 * (tileW + gapT), tilesTop + Math.floor(i / 2) * (tileH + gapT), tileW, tileH, u, t[0], t[1], t[2]) ),
+            panel(ix, panelTop, iw, panelH, 4 * u, u),
+            drawHeat(ix, panelTop, iw, panelH, u, true)
+        } else {
+            const padX = 40 * u
+              , ix = fx + padX
+              , iw = fw - padX * 2
+              , cTop = fy + 24 * u
+              , cBot = fy + fh - 24 * u
+              , chipH = 21 * u;
+            drawHead(ix, cTop, iw, u, true);
+            const headTop = cTop + chipH + 9 * u
+              , headSize = 58 * u;
+            drawTitle(ix, headTop + headSize * .82, headSize, u);
+            const tilesTop = headTop + headSize + 14 * u
+              , gapT = 12 * u
+              , tileW = (iw - gapT * 3) / 4
+              , tileH = 152 * u
+              , panelTop = tilesTop + tileH + 14 * u
+              , panelH = Math.max(40 * u, cBot - panelTop);
+            GH.tiles.forEach( (t, i) => tile(ix + i * (tileW + gapT), tilesTop, tileW, tileH, u, t[0], t[1], t[2]) ),
+            panel(ix, panelTop, iw, panelH, 4 * u, u),
+            drawHeat(ix, panelTop, iw, panelH, u, false),
+            fab(ix + iw - 49 * u, panelTop + panelH - 47 * u, 36 * u, u)
+        }
+        const hx0 = fx
+          , hy0 = top
+          , hx1 = fx + fw + backX
+          , hy1 = fy + fh + backY;
+        hits.push({
+            id: GH.id,
+            url: GH.url,
+            x: (hx0 + hx1) / 2,
+            y: (hy0 + hy1) / 2,
+            w: hx1 - hx0,
+            h: hy1 - hy0,
+            rad: R
+        });
+        /* Keep a clean copy of the sheet, then outline the folder silhouette in orange on
+           hover (the texture is re-uploaded when hoverAt changes). */
+        const base = P(n.width, n.height)
+          , bx2 = base.getContext("2d");
+        bx2.drawImage(n, 0, 0);
+        const sheet = {
+            canvas: n,
+            W: s,
+            H: c,
+            hits: hits,
+            hoverAt: -1,
+            hover(i) {
+                if (i === sheet.hoverAt) return;
+                sheet.hoverAt = i;
+                l.save(),
+                l.setTransform(1, 0, 0, 1, 0, 0),
+                l.clearRect(0, 0, n.width, n.height),
+                l.drawImage(base, 0, 0),
+                l.restore();
+                if (!hits[i]) return;
+                l.save(),
+                traceFolder(),
+                l.fillStyle = "rgba(255,154,69,.06)",
+                l.fill(),
+                traceFolder(),
+                l.shadowColor = "rgba(255,154,69,.65)",
+                l.shadowBlur = 14 * r * Math.max(1, s / 979),
+                l.strokeStyle = C.accent,
+                l.lineWidth = Math.max(2, 2.4 * Math.max(.8, k)),
+                l.lineJoin = "round",
+                l.stroke(),
+                l.restore()
+            }
+        };
+        return sheet
     }
     function Xe(e, s) {
         const r = P(e * 3, s * 3)
@@ -1639,7 +2116,7 @@ window.Print = ( () => {
         email: [1.42, .6],
         linkedin: [.76, .76],
         github: [.76, .76],
-        leetcode: [.76, .76],
+        instagram: [.76, .76],
         resume: [.66, .86]
     };
     function Ze(e, s) {
@@ -1692,15 +2169,31 @@ window.Print = ( () => {
             o.fillStyle = "#fff",
             o.fill(new Path2D("M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z")),
             o.restore()
-        } else if (e === "leetcode") {
-            W(o, 0, 0, n, l, n * .2),
-            o.fillStyle = "#1a1a1a",
-            o.fill(),
-            x(o, 800, l * .48),
-            o.fillStyle = "#ffa116",
-            o.textAlign = "center",
-            o.textBaseline = "middle",
-            o.fillText("LC", n / 2, l * .53)
+        } else if (e === "instagram") {
+            W(o, 0, 0, n, l, n * .2);
+            const g = o.createLinearGradient(0, l, n, 0);
+            g.addColorStop(0, "#feda75"),
+            g.addColorStop(.26, "#fa7e1e"),
+            g.addColorStop(.52, "#d62976"),
+            g.addColorStop(.78, "#962fbf"),
+            g.addColorStop(1, "#4f5bd5"),
+            o.fillStyle = g,
+            o.fill();
+            const cx = n * .5
+              , cy = l * .5
+              , side = n * .56
+              , rr = side * .3;
+            o.strokeStyle = "#fff",
+            o.lineWidth = Math.max(1.6, n * .064),
+            W(o, cx - side / 2, cy - side / 2, side, side, rr),
+            o.stroke(),
+            o.beginPath(),
+            o.arc(cx, cy, side * .235, 0, C),
+            o.stroke(),
+            o.beginPath(),
+            o.arc(cx + side * .325, cy - side * .325, Math.max(1.1, n * .045), 0, C),
+            o.fillStyle = "#fff",
+            o.fill()
         } else {
             const a = n * .24;
             o.beginPath(),
@@ -1811,7 +2304,18 @@ window.Print = ( () => {
                 a.beginPath(),
                 a.arc(i + h, d - 6, 2.2, 0, C),
                 a.fill()
-        } else
+        } else if (e === "profiles")
+            a.beginPath(),
+            a.moveTo(i - 7, d - 14),
+            a.lineTo(i - 21, d),
+            a.lineTo(i - 7, d + 14),
+            a.moveTo(i + 7, d - 14),
+            a.lineTo(i + 21, d),
+            a.lineTo(i + 7, d + 14),
+            a.moveTo(i + 5, d - 16),
+            a.lineTo(i - 5, d + 16),
+            a.stroke();
+        else
             e === "colour" ? (a.moveTo(i - 22, d + 16),
             a.bezierCurveTo(i - 10, d + 2, i + 2, d + 22, i + 16, d + 10),
             a.lineWidth = 5,
@@ -1850,6 +2354,7 @@ window.Print = ( () => {
         postmark: ue,
         stickerSheet: je,
         contactPage: contactPage,
+        profileSheet: profileSheet,
         blankSticker: Xe,
         contactSticker: Ze,
         inkStamp: ze,

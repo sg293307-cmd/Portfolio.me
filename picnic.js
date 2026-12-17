@@ -80,8 +80,6 @@
     }]
       , Jn = [-.04, .035, -.03, .045, -.02, .03]
       , Pe = ["nitpatna", "webcoding", "robotics", "sih", "leetcode", "python", "react", "nextjs", "firebase", "github"]
-      , Zn = [] // no loose stickers: each milestone poster gets exactly one corner sticker
-      , Qn = [-.12, .18, -.06, .1, -.2, .07, .14, -.1]
       , bn = [["S", {
         family: "Shrikhand",
         shape: "cut",
@@ -156,9 +154,9 @@
         name: "GitHub",
         url: "https://github.com/sg293307-cmd"
     }, {
-        id: "leetcode",
-        name: "LeetCode",
-        url: "https://leetcode.com/u/sweetygupta02"
+        id: "instagram",
+        name: "Instagram",
+        url: "https://www.instagram.com/sweetygupta02__/"
     }, {
         id: "resume",
         name: "Résumé",
@@ -232,22 +230,10 @@
       , os = ""
       , Ft = null
       , as = !1;
-    const J = {
-        open: !1,
-        at: 0,
-        anchor: null,
-        savedAt: 0
-    };
-    try {
-        localStorage.getItem("picnic-logo") === "1" && (J.savedAt = 1)
-    } catch {}
     let ze = null
       , is = ""
-      , ne = []
-      , rs = ""
+      , ep = null
       , me = null
-      , Ie = null
-      , ye = null
       , N = null
       , Et = null
       , cs = ""
@@ -260,6 +246,7 @@
       , rt = {
         clients: {},
         title: null,
+        mat: null,
         stamps: {},
         posters: {}
     };
@@ -350,37 +337,12 @@
             w: l,
             h: i
         }
-          , j = [];
-        w.forEach( (et, C) => {
-            if (E) {
-                const lt = et.y + s / 2 + x / 2;
-                j.push([t - p * .22, lt - 8], [t + p * .22, lt + 10])
-            } else {
-                const lt = C % 2 ? -1 : 1
-                  , Ut = t + lt * T;
-                j.push([Ut - e * .22, et.y - s * .08], [Ut + e * .24, et.y + s * .12])
-            }
-        }
-        );
-        const _ = E ? 54 : 78
-          , tt = E ? p * .36 : e * .42
-          , D = Zn.map( (et, C) => ({
-            id: et,
-            x: j[C][0],
-            y: j[C][1],
-            r: Qn[C % Qn.length],
-            h: _,
-            maxW: tt
-        }))
           , O = w[w.length - 1]
-          , G = Zs(t, Math.max(O.y + s / 2, ...D.map(et => et.y + _)) + (E ? 70 : 120), _, tt)
-          , U = G.H < u - 40 ? u / 2 : G.H / 2 + (E ? 76 : 24);
+          , G = Zs(t, O.y + s / 2 + (E ? 70 : 120))
+          , U = G.compact ? G.H / 2 + 66 : u / 2;
         return {
             cards: w,
             title: L,
-            stickers: D,
-            sh: _,
-            maxW: tt,
             sheet: G,
             bottom: G.y + U,
             cardSticker: E ? 44 : 58
@@ -412,116 +374,24 @@
             camY: t
         }
     }
-    function Js(t, n, e) {
-        const s = rt.clients[t]
-          , a = s ? s.width / s.height : 1.9;
-        return n * a > e ? [e, e / a] : [n * a, n]
-    }
-    function Zs(t, n, e, s) {
+    /* the profiles sheet: one folder-shaped GitHub card textured with the green cutting
+       mat, laid after the milestone cards (wide folder on desktop/tablet, taller folder
+       layout with stacked tiles on phones), sized to fit the viewport */
+    function Zs(t, n) {
         const a = E
-          , c = a ? p - 24 : M(p * .68, 780, 1040)
-          , l = a ? 20 : 40
-          , i = a ? 50 : 78
-          , m = a ? 96 : 122
-          , T = m + (a ? 26 : 34)
-          , x = c * .6
-          , w = l
-          , L = a ? c - l : x - 28
-          , j = a ? 14 : 24
-          , _ = a ? 18 : 26
-          , tt = Pe.map(dt => ({
-            id: dt,
-            size: Js(dt, e, s)
-        }));
-        tt.push({
-            id: "you",
-            size: [Math.min(e * 2.3, s), e]
-        });
-        const D = [];
-        let O = []
-          , G = 0;
-        for (const dt of tt)
-            O.length && G + j + dt.size[0] > L - w && (D.push([O, G]),
-            O = [],
-            G = 0),
-            G += (O.length ? j : 0) + dt.size[0],
-            O.push(dt);
-        D.push([O, G]);
-        const U = {};
-        let et = T;
-        D.forEach( ([dt,q]) => {
-            let Ne = w + (L - w - q) / 2;
-            dt.forEach(At => {
-                U[At.id] = {
-                    x: Ne + At.size[0] / 2,
-                    y: et + e / 2,
-                    w: At.size[0],
-                    h: At.size[1]
-                },
-                Ne += At.size[0] + j
-            }
-            ),
-            et += e + _
-        }
-        );
-        const C = et - _
-          , lt = a ? 92 : 136
-          , Ut = Print.CONTACT_DIMS
-          , Me = lt * Ut.email[1] + 18
-          , K = a ? 40 : 46
-          , gt = lt * .88 + (a ? 20 : 26)
-          , Z = a ? 30 : 40
-          , W = Z + (a ? 18 : 24)
-          , De = Bt.length - 1
-          , ce = W + Me + K + Math.ceil(De / 2) * gt;
-        let Rt, Qt, Ye, Ot;
-        if (a) {
-            const dt = et + 4;
-            Ot = [l, dt, c - l, dt],
-            Rt = dt + 28,
-            Qt = l,
-            Ye = c - l
-        } else
-            Rt = T - 6 + Math.max(0, (C - T - ce) / 2),
-            Qt = x + 28,
-            Ye = c - l,
-            Ot = [x, m + 24, x, null];
-        const We = (Ye - Qt) / 2
-          , Fe = (Qt + Ye) / 2
-          , Xe = Rt + W
-          , te = Bt.map( (dt, q) => q === 0 ? {
-            x: Fe,
-            y: Xe + Me / 2
-        } : {
-            x: Qt + We * ((q - 1) % 2 + .5),
-            y: Xe + Me + K + Math.floor((q - 1) / 2) * gt + gt / 2 - (a ? 10 : 13)
-        })
-          , le = Math.max(C, Rt + ce - (a ? 10 : 13)) + l;
-        return a || (Ot[3] = le - l),
-        {
+          , c = a ? p - 24 : Math.min(p * .94, M(p * .68, 780, 1040))
+          , l = c
+          , i = l < 520
+          , m = i
+            ? Math.min(l * 1.26, u - 40)
+            : Math.min(l * .66, u - 72);
+        return {
             x: t,
-            y: n + le / 2,
-            W: c,
-            H: le,
+            y: n + m / 2,
+            W: l,
+            H: m,
             r: a ? -.008 : -.012,
-            pad: l,
-            band: m,
-            titleSize: i,
-            titleRoom: c - l * 2,
-            slots: U,
-            S: lt,
-            contact: te,
-            perf: Ot,
-            hi: {
-                text: "Say hi to me",
-                x: Fe,
-                y: Rt + Z * .82,
-                size: Z
-            },
-            stamp: {
-                x: Fe + lt * .08,
-                y: Xe + Me + K * .45
-            }
+            compact: i
         }
     }
     function Qs() {
@@ -691,66 +561,22 @@
                 }
             }
             const i = R.sheet
-              , m = `${i.S}`;
-            m !== rs && (rs = m,
-            ne.forEach(x => t.deleteTexture(x.tex)),
-            ne = Bt.map(x => {
-                const w = Print.contactSticker(x.id, i.S);
-                return {
-                    ...w,
-                    tex: P.texture(w.canvas)
-                }
-            }
-            ));
-            const T = `${E}|${Math.round(i.W)}|${Math.round(i.H)}|${i.slots.you ? Math.round(i.slots.you.w) : 0}`;
-            if (T !== is) {
-                is = T,
+              , m = `${E}|${Math.round(i.W)}|${Math.round(i.H)}|${i.compact ? 1 : 0}|${rt.mat ? 1 : 0}`;
+            if (m !== is) {
+                is = m,
                 ze && t.deleteTexture(ze);
-                const x = Pe.filter(L => rt.clients[L]).map(L => ({
-                    img: rt.clients[L],
-                    ...i.slots[L]
-                }));
-                Ie && t.deleteTexture(Ie.tex);
-                const w = Print.blankSticker(i.slots.you.w, i.slots.you.h);
-                Ie = {
-                    ...w,
-                    tex: P.texture(w.canvas)
-                },
-                x.push({
-                    img: w.canvas,
-                    ...i.slots.you
-                }),
-                i.contact.forEach( (L, j) => x.push({
-                    img: ne[j].canvas,
-                    x: L.x,
-                    y: L.y,
-                    w: ne[j].w,
-                    h: ne[j].h
-                })),
-                ze = P.texture(Print.stickerSheet({
+                const x = Print.profileSheet({
                     W: i.W,
                     H: i.H,
                     K: Math.min(3, Math.max(2, Ae * 1.25)),
-                    pad: i.pad,
-                    band: i.band,
-                    titleSize: i.titleSize,
-                    title: "Be the next sticker.",
-                    titleRoom: i.titleRoom,
-                    hi: i.hi,
-                    perf: i.perf,
-                    holes: x
-                }))
+                    mat: rt.mat
+                });
+                ep = x,
+                ze = P.texture(x.canvas)
             }
             if (!me) {
                 const x = Print.inkStamp("COPIED", "#d8322a");
                 me = {
-                    ...x,
-                    tex: P.texture(x.canvas)
-                }
-            }
-            if (!ye) {
-                const x = Print.inkStamp("SAVED", "#d8322a");
-                ye = {
                     ...x,
                     tex: P.texture(x.canvas)
                 }
@@ -900,6 +726,10 @@
         rt.title = t
     }
     ).catch( () => {}
+    ), ge("clients/cutting-mat.jpg").then(t => {
+        rt.mat = t
+    }
+    ).catch( () => {}
     )]).then( () => {
         as = !0,
         p && ls()
@@ -909,7 +739,7 @@
       , us = 0
       , ps = 0;
     function zn() {
-        !innerWidth || !innerHeight || innerWidth === Tn && Math.abs(innerHeight - us) < 120 || innerWidth === Tn && J.open || (Tn = innerWidth,
+        !innerWidth || !innerHeight || innerWidth === Tn && Math.abs(innerHeight - us) < 120 || (Tn = innerWidth,
         us = innerHeight,
         ls())
     }
@@ -1062,14 +892,14 @@
         a: 0,
         at: -1e9
     }))
-      , Yn = []
+      , Yh = []
       , $e = {
         z: 0,
         rx: 0,
         ry: 0
     };
     let Re = 0
-      , Wn = -1
+      , Cp = -1
       , Ct = !1
       , rn = 1
       , Vp = -1
@@ -1246,7 +1076,6 @@
         se = K,
         oe = Z,
         Bn = gt >= 1,
-        J.open && document.activeElement !== ve && Math.abs(e - J.at) > .08 && Be(),
         B.k >= 0 && (B.open && Math.abs(e - B.at) > .06 && (B.open = !1),
         B.p = M(B.p + (B.open ? n : -n) / .85),
         !B.open && B.p <= 0 && (B.k = -1));
@@ -1581,7 +1410,7 @@
             );
             const o = R.sheet
               , z = ze && r(o.y, o.H / 2) && Math.abs(o.x - K) < p / 2 * D + o.W / 2
-              , I = z && B.k < 0 && !J.open ? $t(o.x, o.y, 1, o.W, o.H, o.r) : null;
+              , I = z && B.k < 0 ? $t(o.x, o.y, 1, o.W, o.H, o.r) : null;
             Oe($e, !!I, I ? I[0] : 0, I ? I[1] : 0, n);
             const $ = .35 * $e.bow / o.W
               , nt = ie({
@@ -1591,7 +1420,8 @@
                 bend: [0, $],
                 texA: ze,
                 gloss: .5,
-                sheen: .34
+                sheen: .34,
+                dapple: .7
             }, .5 + $e.z * .5);
             z && (W.push(nt),
             q.push({
@@ -1603,136 +1433,21 @@
               , yt = o.y - o.H / 2;
             !Gt.on && Z > yt - u * .05 ? (Gt.on = !0,
             Gt.at = t) : Gt.on && Z < yt - u * .35 && (Gt.on = !1,
-            Gt.at = t),
-            R.stickers.forEach( (f, y) => {
-                const v = nn[f.id];
-                if (!v)
-                    return;
-                const S = o.slots[f.id]
-                  , ot = Math.hypot(o.x - o.W / 2 + S.x - f.x, o.y - o.H / 2 + S.y - f.y)
-                  , F = Ss[f.id] || 0
-                  , H = Gt.on ? y * .14 : (Zn.length - 1 - y) * .07
-                  , Y = (t - Gt.at) / 1e3 > H ? M(F + (Gt.on ? n : -n) / (1.15 + ot / 2600)) : F;
-                Ss[f.id] = Y;
-                const [V,ut] = k(v, f.h, f.maxW);
-                if (Y <= 0) {
-                    if (gt <= 0 || !r(f.y, -50))
-                        return;
-                    const _e = M(((t - Xn("l" + y, t)) / 1e3 - .1 - y % 2 * .12) / .45);
-                    if (_e <= 0)
-                        return;
-                    const ke = {
-                        pos: [f.x, f.y, 0],
-                        size: [V, ut],
-                        rot: [f.r, 0, 0],
-                        texA: v.tex,
-                        gloss: .3,
-                        sheen: .1
-                    };
-                    ke.pos[2] = .6 + h(ke, _e, 60),
-                    W.push(ke),
-                    q.push({
-                        id: "l" + y,
-                        obj: ke,
-                        stable: _e >= 1,
-                        fit: .85
-                    });
-                    return
+            Gt.at = t);
+            let hp = -1;
+            if (z && ep) {
+                ep.hits.forEach( (f, y) => {
+                    const S = Mt(f.x, f.y);
+                    Yh[y] = [S.p[0], S.p[1], S.p[2] + 1.2, f.w, f.h, o.r],
+                    B.k < 0 && $t(...Yh[y]) && (hp = y)
                 }
-                const it = o.slots[f.id]
-                  , at = Mt(it.x, it.y)
-                  , pt = St(M(Y / .18))
-                  , st = xt(M((Y - .1) / .75))
-                  , kt = Math.sin(Math.PI * st)
-                  , he = Math.sin(Math.PI * M((Y - .84) / .16))
-                  , Tt = pt * (1 - st) + .22 * kt
-                  , Ke = Math.min(520, 140 + Math.hypot(at.p[0] - f.x, at.p[1] - f.y) * .22)
-                  , [qn,qt] = je(at.n, o.r)
-                  , yn = {
-                    pos: [A(f.x, at.p[0], st), A(f.y, at.p[1], st), A(.6, at.p[2] + 2, st) + kt * Ke + pt * (1 - st) * 16],
-                    size: [V * (1 + .04 * he), ut * (1 + .04 * he)],
-                    rot: [A(f.r, o.r, st) + kt * .5 * (y % 2 ? 1 : -1), A(0, qn, st) + kt * .22 * Math.sin(t / 170 + y), A(0, qt, st) + kt * .18 * Math.cos(t / 210 + y)],
-                    bend: [-.45 * Tt, 2.4 * Tt / V + $ * st],
-                    texA: v.tex,
-                    gloss: .3,
-                    sheen: .1
-                };
-                W.push(yn),
-                q.push({
-                    id: "l" + y,
-                    obj: yn,
-                    stable: Y >= 1,
-                    fit: .85
-                })
-            }
-            ),
-            Wn = -1;
-            const jt = (f, y, v, S, ot) => {
-                const F = Dn[f]
-                  , H = Mt(y, v);
-                Yn[f] = [H.p[0], H.p[1], H.p[2] + 1.2, S.w, S.h, o.r];
-                const Y = B.k < 0 && !J.open && $t(...Yn[f]);
-                Y && (Wn = f);
-                const V = t - F.at < 420 ? 1 : ot ? .5 : Y ? .4 : 0;
-                F.a += (V - F.a) * (1 - Math.exp(-n * (V > F.a ? 14 : 7)));
-                const [ut,it] = je(H.n, o.r)
-                  , at = 2 + F.a * 40
-                  , pt = {
-                    pos: H.p.map( (st, kt) => st + H.n[kt] * at),
-                    size: [S.w, S.h],
-                    rot: [o.r + F.a * .1, ut, it],
-                    bend: [-.55 * F.a, 3 * F.a / S.w + $],
-                    texA: S.tex,
-                    gloss: .3,
-                    sheen: .12
-                };
-                return W.push(pt),
-                q.push({
-                    id: "c" + f,
-                    obj: pt,
-                    stable: F.a < .01,
-                    fit: .85
-                }),
-                pt
-            }
-            ;
-            if (z && ne.length && o.contact.forEach( (f, y) => {
-                jt(y, f.x, f.y, ne[y])
-            }
-            ),
-            z && Ie) {
-                const f = o.slots.you
-                  , y = jt(Bt.length, f.x, f.y, Ie, J.open);
-                if (J.anchor = [y.pos[0], y.pos[1], y.pos[2], f.h],
-                J.savedAt && ye) {
-                    const v = M((t - J.savedAt) / 140)
-                      , S = 1.12 - .12 * v;
-                    W.push({
-                        pos: y.pos.map( (ot, F) => ot + [0, 0, .5][F]),
-                        size: [ye.w * S, ye.h * S],
-                        rot: [o.r - .14, y.rot[1], y.rot[2]],
-                        bend: y.bend,
-                        texA: ye.tex,
-                        alpha: v * .9,
-                        gloss: .05
-                    })
-                }
-            }
-            if (z && Re && me) {
-                const f = o.stamp
-                  , y = M((t - Re) / 140)
-                  , v = Mt(f.x, f.y)
-                  , S = 1.12 - .12 * y
-                  , [ot,F] = je(v.n, o.r - .1);
-                W.push({
-                    pos: v.p.map( (H, Y) => H + v.n[Y] * 1),
-                    size: [me.w * S, me.h * S],
-                    rot: [o.r - .1, ot, F],
-                    bend: [0, $],
-                    texA: me.tex,
-                    alpha: y * .9,
-                    gloss: .05
-                })
+                )
+            } else
+                Yh.length = 0;
+            if (Cp = hp,
+            ep && hp !== ep.hoverAt && ze) {
+                ep.hover(hp),
+                P.upload(ze, ep.canvas)
             }
         }
         if (R && N && Et && m) {
@@ -1769,8 +1484,8 @@
             const r = N
               , h = R.sheet
               , k = M(Math.min(p, u) * .085, 42, 84)
-              , o = E ? h.x - h.W / 2 + k * .9 : h.x - h.W / 2 - k * 1.7
-              , z = E ? h.y + h.H / 2 - k * .5 : h.y + h.H / 2 - k * 1.3
+              , o = h.x - h.W / 2 - k * (E ? .2 : 1.7)
+              , z = E ? h.y + h.H / 2 - k * .95 : h.y + h.H / 2 - k * 1.3
               , I = xt(i)
               , $ = St(M((c - .68) / .32))
               , nt = A(o, r.x, I)
@@ -1849,7 +1564,7 @@
             Un = Vp >= 0
         }
         {
-            (Nt.lock >= 0 || Ct || B.k >= 0 || J.open || Zt.getAttribute("aria-expanded") === "true" || document.body.classList.contains("case") || Math.abs(e - Pt) > .002) && (an = Math.max(an, t));
+            (Nt.lock >= 0 || Ct || B.k >= 0 || Zt.getAttribute("aria-expanded") === "true" || document.body.classList.contains("case") || Math.abs(e - Pt) > .002) && (an = Math.max(an, t));
             const h = t - Math.max(an, Je + 2800) > 2e3;
             h && !jn && ws.classList.toggle("tap", ks),
             h !== jn && (jn = h,
@@ -1910,7 +1625,7 @@
             ptr: O >= 1 ? wo : null
         }, W),
         W.sort( (r, h) => r.pos[2] - h.pos[2]),
-        Dt.style.cursor = B.k >= 0 || ft.holding() ? "zoom-out" : Wn >= 0 || He.some(r => r.z > 6) || bs.some(r => r.z > 6) || wt.z > 6 && !Te || on || Un ? "pointer" : ""; Xt.length && t - Xt[0].t > 1600; )
+        Dt.style.cursor = B.k >= 0 || ft.holding() ? "zoom-out" : Cp >= 0 || He.some(r => r.z > 6) || bs.some(r => r.z > 6) || wt.z > 6 && !Te || on || Un ? "pointer" : ""; Xt.length && t - Xt[0].t > 1600; )
             Xt.shift();
         Ln.fill(0),
         Hn.fill(1),
@@ -1929,7 +1644,6 @@
         b.speed *= Math.exp(-n * 2.5);
         const Mo = .85 + .3 * Math.sin(Ge * .21) * Math.sin(Ge * .13 + 2) + Math.min(b.speed / 1800, 1.1) + 1.5 * Math.sin(Math.PI * gt);
         Cn += (Mo - Cn) * (1 - Math.exp(-n * 1.5)),
-        J.open && J.anchor && ro(K, Z),
         P.render({
             cam: K,
             camY: Z,
@@ -1992,14 +1706,10 @@
     }
     );
     function Ts(t) {
-        if (!ft || t.target === we || t.target instanceof Node && (mt.contains(t.target) || re.contains(t.target)) || t.target instanceof Element && t.target.closest("a, button, input, textarea, select, label"))
+        if (!ft || t.target === we || t.target instanceof Node && re.contains(t.target) || t.target instanceof Element && t.target.closest("a, button, input, textarea, select, label"))
             return;
         if (Zt.getAttribute("aria-expanded") === "true") {
             fn(!1);
-            return
-        }
-        if (J.open) {
-            Be();
             return
         }
         if (B.k >= 0) {
@@ -2035,8 +1745,11 @@
             return
         }
         const a = zs(t.clientX, t.clientY);
-        if (a >= 0)
-            return ao(a);
+        if (a >= 0) {
+            const c = ep && ep.hits[a];
+            c && openTab(c.url);
+            return
+        }
         const c = Rs(t.clientX, t.clientY);
         if (c >= 0) {
             Object.assign(B, {
@@ -2101,18 +1814,24 @@
                 Zt.focus();
                 return
             }
-            B.k >= 0 && (B.open = !1),
-            J.open && Be()
+            B.k >= 0 && (B.open = !1)
         }
     }
     );
     function zs(t, n) {
-        return !R || !Bn ? -1 : Yn.findIndex(e => e && $t(...e, t, n))
+        return !R || !Bn ? -1 : Yh.findIndex(e => e && $t(...e, t, n))
+    }
+    function openTab(t) {
+        const n = document.createElement("a");
+        n.href = t,
+        n.target = "_blank",
+        n.rel = "noopener noreferrer",
+        document.body.appendChild(n),
+        n.click(),
+        n.remove()
     }
     function ao(t) {
-        if (Dn[t].at = performance.now(),
-        t === Bt.length)
-            return io();
+        Dn[t].at = performance.now();
         const n = Bt[t];
         if (n.id === "email")
             n.value && po(n.value).then( () => {
@@ -2120,69 +1839,9 @@
             }
             ).catch( () => {}
             );
-        else if (n.url) {
-            const e = document.createElement("a");
-            e.href = n.url,
-            e.target = "_blank",
-            e.rel = "noopener noreferrer",
-            document.body.appendChild(e),
-            e.click(),
-            e.remove()
-        }
+        else
+            n.url && openTab(n.url)
     }
-    const mt = document.createElement("form");
-    mt.id = "logo",
-    mt.noValidate = !0,
-    mt.innerHTML = '<label class="sr" for="logo-email">Your email</label><input id="logo-email" type="email" name="email" autocomplete="email" inputmode="email" maxlength="254" placeholder="Type your email" required><button type="submit">Send</button><p class="err" role="status" aria-live="polite"></p>',
-    document.body.appendChild(mt);
-    const ve = mt.querySelector("input")
-      , un = mt.querySelector("button")
-      , pn = mt.querySelector(".err");
-    function io() {
-        J.open = !0,
-        J.at = scrollY / u,
-        pn.textContent = "",
-        mt.classList.add("on"),
-        ve.focus({
-            preventScroll: !0
-        })
-    }
-    function Be() {
-        J.open = !1,
-        mt.classList.remove("on"),
-        ve.blur()
-    }
-    function ro(t, n) {
-        const [e,s,a,c] = J.anchor
-          , l = Scene.D / (Scene.D - a)
-          , i = (e - t) * l + p / 2
-          , m = (s - n) * l + u / 2
-          , T = mt.offsetWidth
-          , x = mt.offsetHeight;
-        let w = m - c * l / 2 - x - 14;
-        w < 16 && (w = m + c * l / 2 + 14),
-        mt.style.translate = `${Math.round(M(i - T / 2, 16, p - T - 16))}px ${Math.round(M(w, 16, u - x - 16))}px`
-    }
-    mt.addEventListener("submit", t => {
-        t.preventDefault();
-        const n = ve.value.trim();
-        if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(n)) {
-            pn.style.color = "",
-            pn.textContent = "That doesn’t look like an email.",
-            ve.focus();
-            return
-        }
-        const e = encodeURIComponent("Hello Sweety — from your portfolio")
-          , s = encodeURIComponent(`Hi Sweety,\n\nMy email is ${n}.\n\n`);
-        pn.style.color = "#2f6b45",
-        pn.textContent = "Opening your email app — nothing is sent from this site.";
-        const a = document.createElement("a");
-        a.href = `mailto:sg293307@gmail.com?subject=${e}&body=${s}`,
-        document.body.appendChild(a),
-        a.click(),
-        a.remove()
-    }
-    );
     function Gn(t, n) {
         const e = N
           , s = Scene.D / (Scene.D - rn)
@@ -2199,7 +1858,7 @@
           , s = n * N.h + N.h / 2;
         return Qp.findIndex(a => Math.abs(e - a.x) <= a.w / 2 + 4 && Math.abs(s - a.y) <= a.h / 2 + 4)
     }
-    const Kn = [["hello", "Hello", "#f6c945", "#141210", () => 0], ["work", "Work", "#2442c6", "#fff8e4", () => d.trav1], ["words", "Milestones", "#f08aa8", "#141210", () => d.tf1], ["hi", "Say hi", "#d8322a", "#fff8e4", () => d.down], ["contact", "Contact", "#2442c6", "#fff8e4", () => d.s1]]
+    const Kn = [["hello", "Hello", "#f6c945", "#141210", () => 0], ["work", "Work", "#2442c6", "#fff8e4", () => d.trav1], ["words", "Milestones", "#f08aa8", "#141210", () => d.tf1], ["profiles", "Profiles", "#2b7a5f", "#fff8e4", () => d.down], ["contact", "Contact", "#2442c6", "#fff8e4", () => d.s1]]
       , lo = [-3, 2, -1.5, 3, -2.5]
       , ho = '<svg class="pm" viewBox="0 0 70 40" aria-hidden="true"><g fill="none" stroke="#c2303a" stroke-width="2.2" stroke-linecap="round"><circle cx="17" cy="20" r="13"/><path d="M34 11q4-4 8 0t8 0t8 0t8 0M34 20q4-4 8 0t8 0t8 0t8 0M34 29q4-4 8 0t8 0t8 0t8 0"/></g></svg>'
       , re = document.createElement("nav");
@@ -2235,7 +1894,6 @@
         const e = Kn.find(s => s[0] === n.dataset.k)[4]();
         fn(!1),
         B.k >= 0 && (B.open = !1),
-        J.open && Be(),
         Nt.to = e,
         Nt.lock = -1,
         scrollTo({
@@ -2361,7 +2019,9 @@
         drop: () => ys.drop(),
         held: B,
         cardAt: Rs,
-        contactAt: zs,
+        sheetHits: () => ep && ep.hits,
+        sheetAt: zs,
+        sheet: () => R && R.sheet,
         contactState: Dn,
         CONTACT: Bt,
         copied: () => {
