@@ -763,7 +763,7 @@ window.Print = ( () => {
             A += k
         }
         ),
-        [["research", "AI / ML"], ["design", "DEEP LEARNING"], ["prototype", "FULL-STACK"], ["build", "DSA · 320+"]].forEach( ([B, L], j) => {
+        [["research", "AI"], ["design", "OPEN SOURCE"], ["prototype", "FULL-STACK"], ["build", "DSA · 320+"]].forEach( ([B, L], j) => {
             const ne = w + j * (p + I);
             De(h, B, ne, E, p),
             h.fillStyle = Z,
